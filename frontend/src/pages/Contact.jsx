@@ -1,0 +1,297 @@
+import React, { useState } from 'react';
+import { Mail, Phone, MapPin, Send } from 'lucide-react';
+import { Button } from '../components/ui/button';
+import { Card, CardContent } from '../components/ui/card';
+import { Input } from '../components/ui/input';
+import { Textarea } from '../components/ui/textarea';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
+import { companyInfo } from '../data/mockData';
+import { useToast } from '../hooks/use-toast';
+
+const Contact = () => {
+  const { toast } = useToast();
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    subject: '',
+    message: ''
+  });
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    // Mock form submission
+    console.log('Form submitted:', formData);
+    
+    toast({
+      title: "Anfrage versendet!",
+      description: "Wir melden uns in Kürze bei Ihnen.",
+    });
+
+    // Reset form
+    setFormData({
+      name: '',
+      email: '',
+      phone: '',
+      subject: '',
+      message: ''
+    });
+  };
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    });
+  };
+
+  return (
+    <div className="min-h-screen pt-20">
+      {/* Hero Section */}
+      <section className="py-24 bg-gradient-to-br from-gray-50 to-blue-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-4xl mx-auto">
+            <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
+              Kontakt – Ihr Projekt ist unser Antrieb
+            </h1>
+            <p className="text-xl text-gray-700 leading-relaxed">
+              Lassen Sie uns über Ihr Vorhaben sprechen. Ob Sanierung, Verkauf, Projektentwicklung oder Vermietung – wir finden die passende Lösung.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section className="py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+            {/* Contact Form */}
+            <div className="lg:col-span-2">
+              <Card className="border-gray-200">
+                <CardContent className="p-8">
+                  <h2 className="text-3xl font-bold text-gray-900 mb-6">
+                    Ihre Anfrage
+                  </h2>
+                  <form onSubmit={handleSubmit} className="space-y-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div>
+                        <label htmlFor="name" className="block text-sm font-semibold text-gray-900 mb-2">
+                          Name *
+                        </label>
+                        <Input
+                          id="name"
+                          name="name"
+                          type="text"
+                          required
+                          value={formData.name}
+                          onChange={handleChange}
+                          className="w-full"
+                          placeholder="Ihr vollständiger Name"
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="email" className="block text-sm font-semibold text-gray-900 mb-2">
+                          E-Mail *
+                        </label>
+                        <Input
+                          id="email"
+                          name="email"
+                          type="email"
+                          required
+                          value={formData.email}
+                          onChange={handleChange}
+                          className="w-full"
+                          placeholder="ihre@email.de"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div>
+                        <label htmlFor="phone" className="block text-sm font-semibold text-gray-900 mb-2">
+                          Telefon
+                        </label>
+                        <Input
+                          id="phone"
+                          name="phone"
+                          type="tel"
+                          value={formData.phone}
+                          onChange={handleChange}
+                          className="w-full"
+                          placeholder="+49 XXX XXXXXXX"
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="subject" className="block text-sm font-semibold text-gray-900 mb-2">
+                          Betreff *
+                        </label>
+                        <Select 
+                          value={formData.subject}
+                          onValueChange={(value) => setFormData({...formData, subject: value})}
+                          required
+                        >
+                          <SelectTrigger className="w-full">
+                            <SelectValue placeholder="Bitte wählen..." />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="sanierung">Sanierung/Ausbau</SelectItem>
+                            <SelectItem value="projektentwicklung">Projektentwicklung</SelectItem>
+                            <SelectItem value="verkauf">Immobilie verkaufen</SelectItem>
+                            <SelectItem value="partnerschaft">Partnerschaft/Investition</SelectItem>
+                            <SelectItem value="monteurvermietung">Monteurvermietung</SelectItem>
+                            <SelectItem value="sonstiges">Sonstiges</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label htmlFor="message" className="block text-sm font-semibold text-gray-900 mb-2">
+                        Ihre Nachricht *
+                      </label>
+                      <Textarea
+                        id="message"
+                        name="message"
+                        required
+                        value={formData.message}
+                        onChange={handleChange}
+                        rows={6}
+                        className="w-full"
+                        placeholder="Beschreiben Sie bitte Ihr Anliegen..."
+                      />
+                    </div>
+
+                    <Button 
+                      type="submit" 
+                      size="lg" 
+                      className="w-full bg-blue-600 hover:bg-blue-700 text-white"
+                    >
+                      Nachricht senden
+                      <Send className="w-5 h-5 ml-2" />
+                    </Button>
+
+                    <p className="text-sm text-gray-500 text-center">
+                      * Pflichtfelder
+                    </p>
+                  </form>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Contact Info */}
+            <div className="lg:col-span-1 space-y-6">
+              <Card className="border-gray-200">
+                <CardContent className="p-8">
+                  <h3 className="text-2xl font-bold text-gray-900 mb-6">
+                    Direkter Kontakt
+                  </h3>
+                  <div className="space-y-6">
+                    <div className="flex items-start space-x-4">
+                      <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <Phone className="w-6 h-6 text-blue-600" />
+                      </div>
+                      <div>
+                        <div className="font-semibold text-gray-900 mb-1">Telefon</div>
+                        <a href={`tel:${companyInfo.phone}`} className="text-blue-600 hover:text-blue-700">
+                          {companyInfo.phone}
+                        </a>
+                      </div>
+                    </div>
+
+                    <div className="flex items-start space-x-4">
+                      <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <Mail className="w-6 h-6 text-blue-600" />
+                      </div>
+                      <div>
+                        <div className="font-semibold text-gray-900 mb-1">E-Mail</div>
+                        <a href={`mailto:${companyInfo.email}`} className="text-blue-600 hover:text-blue-700 break-all">
+                          {companyInfo.email}
+                        </a>
+                      </div>
+                    </div>
+
+                    <div className="flex items-start space-x-4">
+                      <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <MapPin className="w-6 h-6 text-blue-600" />
+                      </div>
+                      <div>
+                        <div className="font-semibold text-gray-900 mb-1">Adresse</div>
+                        <div className="text-gray-600">
+                          {companyInfo.address.street}<br />
+                          {companyInfo.address.city}<br />
+                          {companyInfo.address.country}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="border-gray-200 bg-gradient-to-br from-blue-50 to-white">
+                <CardContent className="p-8">
+                  <h3 className="text-xl font-bold text-gray-900 mb-4">
+                    Öffnungszeiten
+                  </h3>
+                  <div className="space-y-2 text-gray-700">
+                    <div className="flex justify-between">
+                      <span>Montag - Freitag</span>
+                      <span className="font-semibold">08:00 - 18:00</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>Samstag</span>
+                      <span className="font-semibold">Nach Vereinbarung</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>Sonntag</span>
+                      <span className="font-semibold">Geschlossen</span>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="border-gray-200 bg-gradient-to-br from-gray-900 to-gray-800 text-white">
+                <CardContent className="p-8">
+                  <h3 className="text-xl font-bold mb-4">
+                    Energiya Kontakt
+                  </h3>
+                  <p className="text-white/90 mb-4 leading-relaxed">
+                    Für Anfragen zu energetischer Sanierung und Ausbau kontaktieren Sie direkt:
+                  </p>
+                  <a 
+                    href="https://energiya.immoriya.de" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="text-blue-400 hover:text-blue-300 font-semibold"
+                  >
+                    energiya.immoriya.de →
+                  </a>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Map Section */}
+      <section className="py-16 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Card className="overflow-hidden border-gray-200">
+            <div className="aspect-video bg-gray-200 flex items-center justify-center">
+              <div className="text-center p-8">
+                <MapPin className="w-16 h-16 text-gray-400 mx-auto mb-4" />
+                <p className="text-gray-600 text-lg">
+                  Google Maps Integration
+                </p>
+                <p className="text-sm text-gray-500 mt-2">
+                  {companyInfo.address.street}, {companyInfo.address.city}
+                </p>
+              </div>
+            </div>
+          </Card>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+export default Contact;
