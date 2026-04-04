@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Send } from 'lucide-react';
+import { MessageSquare, Mail, Phone, MapPin, Send } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Card, CardContent } from '../components/ui/card';
 import { Input } from '../components/ui/input';
@@ -11,6 +11,11 @@ import { useToast } from '../hooks/use-toast';
 const Contact = () => {
   const { toast } = useToast();
   const holding = companies.holding;
+
+  // Scroll to top on mount
+  React.useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -192,9 +197,18 @@ const Contact = () => {
                         <Phone className="w-6 h-6 text-blue-600" />
                       </div>
                       <div>
-                        <div className="font-semibold text-gray-900 mb-1">Telefon</div>
-                        <a href={`tel:${holding.contact.phone}`} className="text-blue-600 hover:text-blue-700">
+                        <div className="font-semibold text-gray-900 mb-1">Telefon & WhatsApp</div>
+                        <a href={`tel:${holding.contact.phone}`} className="text-blue-600 hover:text-blue-700 block mb-2">
                           {holding.contact.phone}
+                        </a>
+                        <a 
+                          href={`https://wa.me/${holding.contact.whatsapp.replace(/\s/g, '')}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center px-4 py-2 bg-green-500 hover:bg-green-600 text-white rounded-lg text-sm font-medium transition-colors"
+                        >
+                          <MessageSquare className="w-4 h-4 mr-2" />
+                          WhatsApp
                         </a>
                       </div>
                     </div>

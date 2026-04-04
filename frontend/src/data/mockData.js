@@ -6,7 +6,7 @@ export const companies = {
     name: "immoriya Projektentwicklung GmbH",
     shortName: "immoriya",
     tagline: "Die Holding – Immobilienwerte in Osnabrück",
-    description: "immoriya Projektentwicklung GmbH ist die Muttergesellschaft der Unternehmensgruppe. Wir führen die Monteursvermietung und Vermietung eigener Einheiten durch.",
+    description: "immoriya Projektentwicklung GmbH ist die Muttergesellschaft und strategische Holding der Unternehmensgruppe.",
     address: {
       street: "Dammstraße 2",
       zip: "49084",
@@ -15,7 +15,8 @@ export const companies = {
     },
     contact: {
       phone: "+49 172 560 66 23",
-      email: "mariya@immoriya.de"
+      email: "mariya@immoriya.de",
+      whatsapp: "+491725606623"
     },
     legal: {
       ceo: "Mariya Düselder",
@@ -25,8 +26,6 @@ export const companies = {
       steuernummer: "[Wird nachgereicht]"
     },
     operations: [
-      "Monteursvermietung",
-      "Vermietung eigener Einheiten",
       "Strategische Holding-Führung"
     ],
     color: "#3B82F6"
@@ -37,7 +36,8 @@ export const companies = {
     name: "Energiya GmbH",
     ownership: "100% Tochter",
     tagline: "Energetische Sanierung & Modernisierung",
-    description: "Energiya ist spezialisiert auf energetische Sanierungen, Modernisierung und hochwertigen Ausbau für Dritte.",
+    description: "Energiya ist spezialisiert auf energetische Sanierungen, Modernisierung und hochwertigen Ausbau für Dritte. Besuchen Sie auch energiya.immoriya.de für weitere Informationen.",
+    subdomain: "https://energiya.immoriya.de",
     address: {
       street: "Pagenstecherstraße 65 A",
       zip: "49090",
@@ -46,7 +46,8 @@ export const companies = {
     },
     contact: {
       phone: "+49 172 560 66 23",
-      email: "kontakt@energiya.immoriya.de"
+      email: "energiya@immoriya.de",
+      whatsapp: "+491725606623"
     },
     legal: {
       ceo: "Mariya Düselder",
@@ -63,6 +64,7 @@ export const companies = {
       "Photovoltaik",
       "KfW-Förderberatung"
     ],
+    heroImage: "https://images.unsplash.com/photo-1636163232015-7be35ebf9be7?w=1200",
     color: "#10B981"
   },
 
@@ -71,7 +73,7 @@ export const companies = {
     name: "MYNAH GmbH",
     ownership: "51% Beteiligung",
     tagline: "Immobilienhandel & Fix & Flip",
-    description: "MYNAH fokussiert sich auf Immobilienhandel und Fix & Flip Projekte mit Wertsteigerungspotenzial.",
+    description: "MYNAH fokussiert sich auf Immobilienhandel, Fix & Flip Projekte und Zwangsversteigerungen mit Wertsteigerungspotenzial.",
     address: {
       street: "Pagenstecherstraße 65 A",
       zip: "49090",
@@ -80,7 +82,8 @@ export const companies = {
     },
     contact: {
       phone: "+49 172 560 66 23",
-      email: "handel@immoriya.de"
+      email: "mynah@immoriya.de",
+      whatsapp: "+491725606623"
     },
     legal: {
       ceo: "Mariya Düselder",
@@ -92,6 +95,7 @@ export const companies = {
     services: [
       "Immobilienankauf",
       "Fix & Flip Projekte",
+      "Zwangsversteigerungs-Objekte",
       "Objektbewertung",
       "Projektentwicklung",
       "Neubau-Projektierung",
@@ -102,10 +106,10 @@ export const companies = {
 
   mk: {
     id: "mk",
-    name: "MK Immobilienverwaltung vvGmbH",
+    name: "MK Immobilienverwaltung GmbH",
     ownership: "100% Tochter",
     tagline: "Verwaltung eigener Immobilien",
-    description: "Die MK Immobilienverwaltung vvGmbH verwaltet ausschließlich die eigenen Wohn- und Gewerbeimmobilien der Unternehmensgruppe. Zusätzlich bieten wir Kurzzeitvermietung und Monteurunterkünfte für Firmenkunden an.",
+    description: "Die MK Immobilienverwaltung GmbH verwaltet ausschließlich die eigenen Wohn- und Gewerbeimmobilien der Unternehmensgruppe. Zusätzlich bieten wir Kurzzeitvermietung und Monteurunterkünfte für Firmenkunden an.",
     address: {
       street: "Darumer Straße 16B",
       zip: "49086",
@@ -114,7 +118,8 @@ export const companies = {
     },
     contact: {
       phone: "+49 172 560 66 23",
-      email: "verwaltung@immoriya.de"
+      email: "buchung@mkimmobilienverwaltung.de",
+      whatsapp: "+491725606623"
     },
     legal: {
       ceo: "Mariya Düselder",

@@ -11,6 +11,11 @@ const Home = () => {
   const [ref2, inView2] = useInView({ threshold: 0.3, triggerOnce: true });
   const [ref3, inView3] = useInView({ threshold: 0.3, triggerOnce: true });
 
+  // Scroll to top on mount
+  React.useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   const subsidiaries = [companies.energiya, companies.mynah, companies.mk];
   const iconMap = {
     energiya: Wrench,

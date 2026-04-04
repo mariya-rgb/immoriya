@@ -1,12 +1,17 @@
 import React from 'react';
 import { useParams, Navigate, Link } from 'react-router-dom';
-import { ArrowLeft, Mail, Phone, MapPin, CheckCircle2 } from 'lucide-react';
+import { ArrowLeft, Mail, Phone, MapPin, CheckCircle2, ExternalLink } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { companies } from '../data/mockData';
 
 const CompanyPage = () => {
   const { companyId } = useParams();
   const company = companies[companyId];
+
+  // Scroll to top on mount
+  React.useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   if (!company) {
     return <Navigate to="/" />;
@@ -70,6 +75,29 @@ const CompanyPage = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
+            {company.id === 'energiya' && (
+              <div className="mb-6 p-6 bg-green-50 border border-green-200 rounded-xl">
+                <div className="flex items-start space-x-3">
+                  <ExternalLink className="w-5 h-5 text-green-600 flex-shrink-0 mt-1" />
+                  <div>
+                    <h4 className="font-semibold text-gray-900 mb-2">Besuchen Sie unsere Website</h4>
+                    <p className="text-gray-700 mb-3 leading-relaxed">
+                      Weitere Informationen und Details zu unseren Leistungen finden Sie auf unserer Website:
+                    </p>
+                    <a 
+                      href={company.subdomain}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg font-medium transition-colors"
+                    >
+                      energiya.immoriya.de
+                      <ExternalLink className="w-4 h-4 ml-2" />
+                    </a>
+                  </div>
+                </div>
+              </div>
+            )}
+
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-8 text-center">
               Unsere Leistungen
             </h2>
