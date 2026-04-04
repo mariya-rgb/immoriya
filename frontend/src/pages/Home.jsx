@@ -1,56 +1,20 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Building2, Home as HomeIcon, Wrench, Zap, Triangle, TrendingUp, Building, Users, Target, MapPin, Layers, Handshake } from 'lucide-react';
+import { ArrowRight, Target, MapPin, Layers, Handshake, ChevronRight } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Card, CardContent } from '../components/ui/card';
-import { services, companyStructure, whyImmoriya, projects } from '../data/mockData';
+import ImageCarousel from '../components/ImageCarousel';
+import { companyInfo, heroSlides, projectPlaceholders, companyValues } from '../data/mockData';
 
 const Home = () => {
   const iconMap = {
-    Building2, Home: HomeIcon, Wrench, Zap, Triangle, TrendingUp, Building, Users, Target, MapPin, Layers, Handshake
+    Target, MapPin, Layers, Handshake
   };
 
   return (
     <div className="min-h-screen">
-      {/* Hero Section */}
-      <section className="relative h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 to-blue-50">
-        <div className="absolute inset-0 z-0">
-          <img 
-            src="https://images.unsplash.com/photo-1698949042517-875f7493ffe2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODh8MHwxfHNlYXJjaHwyfHxtb2Rlcm4lMjBhcmNoaXRlY3R1cmUlMjBidWlsZGluZyUyMGdlcm1hbnl8ZW58MHx8fHwxNzc1MjQ2OTQ0fDA&ixlib=rb-4.1.0&q=85"
-            alt="Modern Architecture"
-            className="w-full h-full object-cover opacity-10"
-          />
-        </div>
-        
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 mb-6 leading-tight">
-            Immobilienwerte entwickeln.<br />Sanieren. Verwalten.<br />
-            <span className="text-blue-600">In Osnabrück.</span>
-          </h1>
-          
-          <p className="text-xl md:text-2xl text-gray-700 mb-12 max-w-4xl mx-auto leading-relaxed">
-            immoriya vereint als Holding strategische Projektentwicklung, energetische Sanierung und professionelle Bestandsverwaltung unter einem Dach. Mit lokaler Marktkenntnis und unternehmerischer Entscheidungskraft schaffen wir nachhaltige Immobilienwerte in Osnabrück und Umgebung.
-          </p>
-          
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link to="/kontakt">
-              <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-6 text-lg">
-                Projekt anfragen
-              </Button>
-            </Link>
-            <Link to="/kontakt">
-              <Button size="lg" variant="outline" className="border-blue-600 text-blue-600 hover:bg-blue-50 px-8 py-6 text-lg">
-                Immobilie anbieten
-              </Button>
-            </Link>
-            <a href="https://energiya.immoriya.de" target="_blank" rel="noopener noreferrer">
-              <Button size="lg" variant="outline" className="border-gray-300 text-gray-700 hover:bg-gray-50 px-8 py-6 text-lg">
-                Energiya entdecken
-              </Button>
-            </a>
-          </div>
-        </div>
-      </section>
+      {/* Hero Carousel Section */}
+      <ImageCarousel slides={heroSlides} autoplay={true} interval={6000} />
 
       {/* Services Section */}
       <section className="py-24 bg-white">
