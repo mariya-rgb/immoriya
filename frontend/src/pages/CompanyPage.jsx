@@ -46,15 +46,15 @@ const CompanyPage = () => {
               {company.ownership}
             </span>
 
-            <h1 className="text-6xl md:text-8xl font-bold text-gray-900 mb-6">
+            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
               {company.name}
             </h1>
 
-            <p className="text-3xl text-gray-600 mb-8 max-w-4xl mx-auto leading-relaxed">
+            <p className="text-xl text-gray-600 mb-6 max-w-3xl mx-auto leading-relaxed">
               {company.tagline}
             </p>
 
-            <p className="text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed">
+            <p className="text-base text-gray-700 max-w-2xl mx-auto leading-relaxed">
               {company.description}
             </p>
           </motion.div>
@@ -70,11 +70,11 @@ const CompanyPage = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-12 text-center">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-8 text-center">
               Unsere Leistungen
             </h2>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {company.services.map((service, idx) => (
                 <motion.div
                   key={idx}
@@ -82,14 +82,14 @@ const CompanyPage = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: idx * 0.1 }}
-                  className="flex items-start space-x-4 p-6 rounded-xl hover:shadow-lg transition-shadow"
+                  className="flex items-start space-x-3 p-5 rounded-xl hover:shadow-lg transition-shadow"
                   style={{ backgroundColor: `${company.color}05` }}
                 >
                   <CheckCircle2 
-                    className="w-6 h-6 flex-shrink-0 mt-1"
+                    className="w-5 h-5 flex-shrink-0 mt-0.5"
                     style={{ color: company.color }}
                   />
-                  <span className="text-lg text-gray-800 font-medium">
+                  <span className="text-base text-gray-800 font-medium">
                     {service}
                   </span>
                 </motion.div>
@@ -183,19 +183,19 @@ const CompanyPage = () => {
         style={{ background: `linear-gradient(135deg, ${company.color} 0%, ${company.color}dd 100%)` }}
       >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            Bereit für Ihr Projekt?
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">
+            Haben Sie Fragen?
           </h2>
-          <p className="text-xl mb-10 opacity-95">
-            Kontaktieren Sie uns für ein unverbindliches Beratungsgespräch.
+          <p className="text-lg mb-8 opacity-95">
+            Kontaktieren Sie uns gerne für weitere Informationen.
           </p>
           <Link to="/kontakt">
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="px-10 py-5 bg-white text-gray-900 text-xl font-semibold rounded-full shadow-2xl"
+              className="px-8 py-3 bg-white text-gray-900 text-base font-semibold rounded-full shadow-lg"
             >
-              Jetzt anfragen
+              Kontakt
             </motion.button>
           </Link>
         </div>
@@ -205,3 +205,4 @@ const CompanyPage = () => {
 };
 
 export default CompanyPage;
+port default CompanyPage;

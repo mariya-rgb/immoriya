@@ -40,19 +40,19 @@ const Home = () => {
             />
           </div>
           
-          <h2 className="text-5xl md:text-7xl font-bold text-gray-900 mb-8 leading-tight">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6 leading-tight">
             {companies.holding.tagline}
           </h2>
           
-          <p className="text-2xl md:text-3xl text-gray-600 mb-12 max-w-4xl mx-auto leading-relaxed">
+          <p className="text-lg md:text-xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed">
             {companies.holding.description}
           </p>
 
-          <div className="flex flex-wrap justify-center gap-4 mb-16">
+          <div className="flex flex-wrap justify-center gap-3 mb-12">
             {companies.holding.operations.map((op, idx) => (
               <span 
                 key={idx}
-                className="px-6 py-3 bg-blue-100 text-blue-700 rounded-full text-lg font-medium"
+                className="px-4 py-2 bg-blue-100 text-blue-700 rounded-full text-sm font-medium"
               >
                 {op}
               </span>
@@ -63,10 +63,10 @@ const Home = () => {
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="px-10 py-5 bg-blue-600 hover:bg-blue-700 text-white text-xl font-semibold rounded-full shadow-xl transition-all"
+              className="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white text-base font-semibold rounded-full shadow-lg transition-all"
             >
-              Jetzt Kontakt aufnehmen
-              <ArrowRight className="inline-block ml-3 w-6 h-6" />
+              Beratung anfragen
+              <ArrowRight className="inline-block ml-2 w-4 h-4" />
             </motion.button>
           </Link>
         </motion.div>
@@ -82,10 +82,10 @@ const Home = () => {
             transition={{ duration: 1 }}
             className="text-center mb-16"
           >
-            <h2 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
               Die Unternehmensgruppe
             </h2>
-            <p className="text-2xl text-gray-600 max-w-3xl mx-auto">
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
               Drei spezialisierte Gesellschaften – eine strategische Vision
             </p>
           </motion.div>
@@ -168,11 +168,11 @@ const Home = () => {
             transition={{ duration: 1 }}
             className="text-center mb-16"
           >
-            <h2 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
-              Unsere Referenzen
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              Portfolio
             </h2>
-            <p className="text-2xl text-gray-600 max-w-3xl mx-auto">
-              Hochwertige Projektbilder und Details folgen in Kürze
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              Einblick in unsere Immobilien
             </p>
           </motion.div>
 
@@ -191,12 +191,12 @@ const Home = () => {
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent flex items-end">
-                  <div className="p-8 text-white">
-                    <span className="px-4 py-2 bg-white/20 backdrop-blur-sm rounded-full text-sm font-semibold mb-3 inline-block">
+                  <div className="p-6 text-white">
+                    <span className="px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-xs font-semibold mb-2 inline-block">
                       {project.type}
                     </span>
-                    <h3 className="text-2xl font-bold mb-2">{project.title}</h3>
-                    <p className="text-gray-200">{project.description}</p>
+                    <h3 className="text-lg font-bold mb-1">{project.title}</h3>
+                    <p className="text-sm text-gray-200">{project.description}</p>
                   </div>
                 </div>
               </motion.div>
@@ -207,27 +207,32 @@ const Home = () => {
 
       {/* CTA Section */}
       <section className="min-h-[60vh] flex items-center justify-center bg-gradient-to-br from-blue-600 via-blue-700 to-blue-800 text-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-20">
-          <h2 className="text-5xl md:text-6xl font-bold mb-8">
-            Lassen Sie uns sprechen
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-16">
+          <h2 className="text-3xl md:text-4xl font-bold mb-6">
+            Bei Fragen stehen wir Ihnen gerne zur Verfügung
           </h2>
-          <p className="text-2xl mb-12 opacity-95 leading-relaxed">
-            Ob Sanierung, Projektentwicklung, Handel oder Verwaltung – 
-            wir finden die passende Lösung für Ihr Vorhaben.
+          <p className="text-lg mb-8 opacity-95 leading-relaxed">
+            Für Informationen zu unseren Gesellschaften und Leistungen kontaktieren Sie uns gerne.
           </p>
           
           <Link to="/kontakt">
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="px-10 py-5 bg-white text-blue-600 text-xl font-semibold rounded-full shadow-2xl hover:shadow-3xl transition-all"
+              className="px-8 py-3 bg-white text-blue-600 text-base font-semibold rounded-full shadow-lg hover:shadow-xl transition-all"
             >
-              Kontakt aufnehmen
-              <ArrowRight className="inline-block ml-3 w-6 h-6" />
+              Kontakt
+              <ArrowRight className="inline-block ml-2 w-4 h-4" />
             </motion.button>
           </Link>
         </div>
       </section>
+    </div>
+  );
+};
+
+export default Home;
+section>
     </div>
   );
 };

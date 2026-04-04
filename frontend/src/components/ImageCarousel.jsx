@@ -67,7 +67,7 @@ const ImageCarousel = ({ slides, autoplay = true, interval = 5000 }) => {
                           initial={{ opacity: 0, x: -20 }}
                           animate={{ opacity: 1, x: 0 }}
                           transition={{ delay: 0.2, duration: 0.6 }}
-                          className="text-blue-400 text-lg md:text-xl font-semibold mb-4"
+                          className="text-blue-400 text-base md:text-lg font-semibold mb-3"
                         >
                           {slide.subtitle}
                         </motion.p>
@@ -75,7 +75,7 @@ const ImageCarousel = ({ slides, autoplay = true, interval = 5000 }) => {
                           initial={{ opacity: 0, x: -20 }}
                           animate={{ opacity: 1, x: 0 }}
                           transition={{ delay: 0.4, duration: 0.6 }}
-                          className="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight"
+                          className="text-3xl md:text-5xl font-bold text-white mb-4 leading-tight"
                         >
                           {slide.title}
                         </motion.h1>
@@ -83,7 +83,7 @@ const ImageCarousel = ({ slides, autoplay = true, interval = 5000 }) => {
                           initial={{ opacity: 0, x: -20 }}
                           animate={{ opacity: 1, x: 0 }}
                           transition={{ delay: 0.6, duration: 0.6 }}
-                          className="text-xl md:text-2xl text-gray-200 leading-relaxed"
+                          className="text-lg md:text-xl text-gray-200 leading-relaxed"
                         >
                           {slide.description}
                         </motion.p>

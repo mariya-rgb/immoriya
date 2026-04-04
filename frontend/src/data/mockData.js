@@ -5,8 +5,8 @@ export const companies = {
     id: "immoriya",
     name: "immoriya Projektentwicklung GmbH",
     shortName: "immoriya",
-    tagline: "Die Holding – Immobilienwerte entwickeln in Osnabrück",
-    description: "immoriya Projektentwicklung GmbH ist die Muttergesellschaft und strategische Holding der Unternehmensgruppe. Wir führen die operative Monteursvermietung und Vermietung eigener Einheiten durch.",
+    tagline: "Die Holding – Immobilienwerte in Osnabrück",
+    description: "immoriya Projektentwicklung GmbH ist die Muttergesellschaft der Unternehmensgruppe. Wir führen die Monteursvermietung und Vermietung eigener Einheiten durch.",
     address: {
       street: "Dammstraße 2",
       zip: "49084",
@@ -25,9 +25,9 @@ export const companies = {
       steuernummer: "[Wird nachgereicht]"
     },
     operations: [
-      "Monteursvermietung in Osnabrück",
-      "Vermietung eigener und angemieteter Wohneinheiten",
-      "Strategische Holding-Führung der Tochtergesellschaften"
+      "Monteursvermietung",
+      "Vermietung eigener Einheiten",
+      "Strategische Holding-Führung"
     ],
     color: "#3B82F6"
   },
@@ -35,9 +35,9 @@ export const companies = {
   energiya: {
     id: "energiya",
     name: "Energiya GmbH",
-    ownership: "100% Tochter von immoriya",
+    ownership: "100% Tochter",
     tagline: "Energetische Sanierung & Modernisierung",
-    description: "Energiya ist die spezialisierte Einheit für energetische Sanierungen, Modernisierung und hochwertigen Ausbau. Wir realisieren KfW-geförderte Projekte für Dritte.",
+    description: "Energiya ist spezialisiert auf energetische Sanierungen, Modernisierung und hochwertigen Ausbau für Dritte.",
     address: {
       street: "Pagenstecherstraße 65 A",
       zip: "49090",
@@ -69,9 +69,9 @@ export const companies = {
   mynah: {
     id: "mynah",
     name: "MYNAH GmbH",
-    ownership: "51% Beteiligung von immoriya",
+    ownership: "51% Beteiligung",
     tagline: "Immobilienhandel & Fix & Flip",
-    description: "MYNAH fokussiert sich auf strategischen Immobilienhandel und Fix & Flip Projekte. Wir kaufen, entwickeln und verkaufen Immobilien mit Wertsteigerungspotenzial.",
+    description: "MYNAH fokussiert sich auf Immobilienhandel und Fix & Flip Projekte mit Wertsteigerungspotenzial.",
     address: {
       street: "Pagenstecherstraße 65 A",
       zip: "49090",
@@ -103,9 +103,9 @@ export const companies = {
   mk: {
     id: "mk",
     name: "MK Immobilienverwaltung vvGmbH",
-    ownership: "100% Tochter von immoriya",
-    tagline: "Professionelle Verwaltung eigener Immobilien",
-    description: "Die MK Immobilienverwaltung vvGmbH verwaltet die eigenen Wohn- und Gewerbeimmobilien der Unternehmensgruppe professionell und effizient.",
+    ownership: "100% Tochter",
+    tagline: "Verwaltung eigener Immobilien",
+    description: "Die MK Immobilienverwaltung vvGmbH verwaltet ausschließlich die eigenen Wohn- und Gewerbeimmobilien der Unternehmensgruppe. Zusätzlich bieten wir Kurzzeitvermietung und Monteurunterkünfte für Firmenkunden an.",
     address: {
       street: "Darumer Straße 16B",
       zip: "49086",
@@ -126,10 +126,9 @@ export const companies = {
     services: [
       "Verwaltung eigener Wohnimmobilien",
       "Verwaltung eigener Gewerbeimmobilien",
-      "Mieterbetreuung",
       "Kurzzeitvermietung",
-      "Monteurzimmer-Verwaltung",
-      "Instandhaltung"
+      "Monteurunterkünfte für Firmenkunden",
+      "Instandhaltung eigener Bestände"
     ],
     color: "#8B5CF6"
   }
@@ -140,54 +139,65 @@ export const heroSlides = [
   {
     image: "https://customer-assets.emergentagent.com/job_gruppe-osnabrueck/artifacts/tyz0xdgq_ich.jpeg",
     title: "Mariya Düselder",
-    subtitle: "Geschäftsführerin immoriya Holding",
-    description: "Mit unternehmerischem Weitblick und lokaler Expertise schaffen wir nachhaltige Immobilienwerte in Osnabrück."
+    subtitle: "Geschäftsführerin",
+    description: "Mit unternehmerischem Weitblick schaffen wir nachhaltige Immobilienwerte in Osnabrück."
   },
   {
     image: "https://customer-assets.emergentagent.com/job_gruppe-osnabrueck/artifacts/sfx7w575_ich2.jpeg",
     title: "Persönliche Betreuung",
     subtitle: "Auf Geschäftsführungsebene",
-    description: "Direkte Kommunikation, schnelle Entscheidungen, verlässliche Partnerschaft – ohne lange Abstimmungswege."
+    description: "Direkte Kommunikation und schnelle Entscheidungen – ohne lange Abstimmungswege."
   },
   {
     image: "https://customer-assets.emergentagent.com/job_gruppe-osnabrueck/artifacts/22g2bs60_ich3.jpeg",
     title: "Lokal verwurzelt",
-    subtitle: "Osnabrück ist unser Zuhause",
-    description: "Wir kennen den Markt, die Stadtteile und die Menschen. Diese Nähe macht den Unterschied."
+    subtitle: "Osnabrück",
+    description: "Wir kennen den Markt, die Stadtteile und die Entwicklungen vor Ort."
   },
   {
     image: "https://customer-assets.emergentagent.com/job_gruppe-osnabrueck/artifacts/l2kix40a_ich4.jpeg",
     title: "Vertrauensvolle Zusammenarbeit",
     subtitle: "Transparenz & Ehrlichkeit",
-    description: "Immobilien sind Vertrauenssache. Wir setzen auf offene Kommunikation und echte Partnerschaft."
+    description: "Immobilien sind Vertrauenssache. Wir setzen auf offene Kommunikation."
   }
 ];
 
-// Organigramm-Bild
-export const orgChart = {
-  image: "https://customer-assets.emergentagent.com/job_gruppe-osnabrueck/artifacts/bjvkd39u_69a21436-daff-4718-9fb3-cf55e72e960d.jpeg",
-  title: "Die immoriya Unternehmensgruppe",
-  description: "Eine Holding, vier Kompetenzen – alles unter einem Dach."
-};
-
-// Projekt-Platzhalter
+// Projekt-Platzhalter mit realistischen deutschen Immobilien
 export const projectPlaceholders = [
   {
-    title: "Referenzen folgen in Kürze",
-    type: "Platzhalter",
-    image: "https://images.unsplash.com/photo-1698949042517-875f7493ffe2",
-    description: "Hochwertige Projektbilder werden hier präsentiert"
+    title: "Mehrfamilienhaus Osnabrück",
+    type: "Wohnimmobilie",
+    image: "https://images.unsplash.com/photo-1632771095502-b26f91ccf83a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODF8MHwxfHNlYXJjaHwzfHxnZXJtYW4lMjBhcGFydG1lbnQlMjBidWlsZGluZyUyMGJyaWNrfGVufDB8fHx8MTc3NTMwNjcwNHww&ixlib=rb-4.1.0&q=85",
+    description: "Hochwertige Wohneinheiten"
   },
   {
-    title: "Referenzen folgen in Kürze",
-    type: "Platzhalter",
-    image: "https://images.unsplash.com/photo-1636163232015-7be35ebf9be7",
-    description: "Hochwertige Projektbilder werden hier präsentiert"
+    title: "Klinkergebäude",
+    type: "Mehrfamilienhaus",
+    image: "https://images.unsplash.com/photo-1658493313442-d95d283c9e92?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODF8MHwxfHNlYXJjaHw0fHxnZXJtYW4lMjBhcGFydG1lbnQlMjBidWlsZGluZyUyMGJyaWNrfGVufDB8fHx8MTc3NTMwNjcwNHww&ixlib=rb-4.1.0&q=85",
+    description: "Gepflegte Wohnanlage"
   },
   {
-    title: "Referenzen folgen in Kürze",
-    type: "Platzhalter",
-    image: "https://images.unsplash.com/photo-1585082645979-47c2d05bd159",
-    description: "Hochwertige Projektbilder werden hier präsentiert"
+    title: "Modernisierte Wohnung",
+    type: "Wohneinheit",
+    image: "https://images.unsplash.com/photo-1648475233136-e291e7bed05a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA0MTJ8MHwxfHNlYXJjaHw0fHxtb2Rlcm4lMjBiYXRocm9vbSUyMHJlbm92YXRpb24lMjBjbGVhbiUyMG1pbmltYWx8ZW58MHx8fHwxNzc1MzA2NzA0fDA&ixlib=rb-4.1.0&q=85",
+    description: "Clean renoviertes Bad"
+  },
+  {
+    title: "Wohngebäude",
+    type: "Wohnimmobilie",
+    image: "https://images.unsplash.com/photo-1610835821018-0812145a8047?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODF8MHwxfHNlYXJjaHwxfHxnZXJtYW4lMjBhcGFydG1lbnQlMjBidWlsZGluZyUyMGJyaWNrfGVufDB8fHx8MTc3NTMwNjcwNHww&ixlib=rb-4.1.0&q=85",
+    description: "Solide Bausubstanz"
+  },
+  {
+    title: "Renovierte Einheit",
+    type: "Wohnung",
+    image: "https://images.unsplash.com/photo-1631048499052-e6d9f305d2c0?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA0MTJ8MHwxfHNlYXJjaHwzfHxtb2Rlcm4lMjBiYXRocm9vbSUyMHJlbm92YXRpb24lMjBjbGVhbiUyMG1pbmltYWx8ZW58MHx8fHwxNzc1MzA2NzA0fDA&ixlib=rb-4.1.0&q=85",
+    description: "Moderne Ausstattung"
+  },
+  {
+    title: "Stadtimmobilie",
+    type: "Mehrfamilienhaus",
+    image: "https://images.unsplash.com/photo-1750085910225-0cd485e19f7f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODF8MHwxfHNlYXJjaHwyfHxnZXJtYW4lMjBhcGFydG1lbnQlMjBidWlsZGluZyUyMGJyaWNrfGVufDB8fHx8MTc3NTMwNjcwNHww&ixlib=rb-4.1.0&q=85",
+    description: "Zentrale Lage"
   }
 ];
