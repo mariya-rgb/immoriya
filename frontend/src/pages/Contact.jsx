@@ -5,11 +5,12 @@ import { Card, CardContent } from '../components/ui/card';
 import { Input } from '../components/ui/input';
 import { Textarea } from '../components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
-import { companyInfo } from '../data/mockData';
+import { companies } from '../data/mockData';
 import { useToast } from '../hooks/use-toast';
 
 const Contact = () => {
   const { toast } = useToast();
+  const holding = companies.holding;
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -192,8 +193,8 @@ const Contact = () => {
                       </div>
                       <div>
                         <div className="font-semibold text-gray-900 mb-1">Telefon</div>
-                        <a href={`tel:${companyInfo.phone}`} className="text-blue-600 hover:text-blue-700">
-                          {companyInfo.phone}
+                        <a href={`tel:${holding.contact.phone}`} className="text-blue-600 hover:text-blue-700">
+                          {holding.contact.phone}
                         </a>
                       </div>
                     </div>
@@ -204,8 +205,8 @@ const Contact = () => {
                       </div>
                       <div>
                         <div className="font-semibold text-gray-900 mb-1">E-Mail</div>
-                        <a href={`mailto:${companyInfo.email}`} className="text-blue-600 hover:text-blue-700 break-all">
-                          {companyInfo.email}
+                        <a href={`mailto:${holding.contact.email}`} className="text-blue-600 hover:text-blue-700 break-all">
+                          {holding.contact.email}
                         </a>
                       </div>
                     </div>
@@ -217,9 +218,9 @@ const Contact = () => {
                       <div>
                         <div className="font-semibold text-gray-900 mb-1">Adresse</div>
                         <div className="text-gray-600">
-                          {companyInfo.address.street}<br />
-                          {companyInfo.address.city}<br />
-                          {companyInfo.address.country}
+                          {holding.address.street}<br />
+                          {holding.address.zip} {holding.address.city}<br />
+                          {holding.address.country}
                         </div>
                       </div>
                     </div>

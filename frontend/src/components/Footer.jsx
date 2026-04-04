@@ -1,9 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Mail, Phone, MapPin } from 'lucide-react';
-import { companyInfo } from '../data/mockData';
+import { companies } from '../data/mockData';
 
 const Footer = () => {
+  const { holding } = companies;
+
   return (
     <footer className="bg-gray-900 text-gray-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
@@ -20,65 +22,55 @@ const Footer = () => {
             </p>
           </div>
 
-          {/* Leistungen */}
+          {/* Unternehmensgruppe */}
           <div>
-            <h3 className="text-white font-semibold mb-4">Leistungen</h3>
+            <h3 className="text-white font-semibold mb-4">Unternehmensgruppe</h3>
             <ul className="space-y-2.5">
               <li>
-                <Link to="/projektentwicklung-osnabrueck" className="text-sm hover:text-blue-400 transition-colors">
-                  Projektentwicklung
+                <Link to="/energiya" className="text-sm hover:text-blue-400 transition-colors">
+                  Energiya GmbH
                 </Link>
               </li>
               <li>
-                <Link to="/neubau-osnabrueck" className="text-sm hover:text-blue-400 transition-colors">
-                  Neubau
+                <Link to="/mynah" className="text-sm hover:text-blue-400 transition-colors">
+                  MYNAH GmbH
                 </Link>
               </li>
               <li>
-                <Link to="/sanierung-osnabrueck" className="text-sm hover:text-blue-400 transition-colors">
-                  Sanierung
-                </Link>
-              </li>
-              <li>
-                <Link to="/energetische-sanierung-osnabrueck" className="text-sm hover:text-blue-400 transition-colors">
-                  Energetische Sanierung
-                </Link>
-              </li>
-              <li>
-                <Link to="/immobilienhandel-osnabrueck" className="text-sm hover:text-blue-400 transition-colors">
-                  Immobilienhandel
-                </Link>
-              </li>
-              <li>
-                <Link to="/immobilienverwaltung-osnabrueck" className="text-sm hover:text-blue-400 transition-colors">
-                  Immobilienverwaltung
+                <Link to="/mk" className="text-sm hover:text-blue-400 transition-colors">
+                  MK Verwaltung vvGmbH
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Unternehmen */}
+          {/* Rechtliches */}
           <div>
-            <h3 className="text-white font-semibold mb-4">Unternehmen</h3>
+            <h3 className="text-white font-semibold mb-4">Rechtliches</h3>
             <ul className="space-y-2.5">
               <li>
-                <Link to="/unternehmensgruppe" className="text-sm hover:text-blue-400 transition-colors">
-                  Unternehmensgruppe
+                <Link to="/impressum/holding" className="text-sm hover:text-blue-400 transition-colors">
+                  Impressum immoriya
                 </Link>
               </li>
               <li>
-                <Link to="/ueber-uns" className="text-sm hover:text-blue-400 transition-colors">
-                  Über uns
+                <Link to="/impressum/energiya" className="text-sm hover:text-blue-400 transition-colors">
+                  Impressum Energiya
                 </Link>
               </li>
               <li>
-                <Link to="/projekte" className="text-sm hover:text-blue-400 transition-colors">
-                  Projekte
+                <Link to="/impressum/mynah" className="text-sm hover:text-blue-400 transition-colors">
+                  Impressum MYNAH
                 </Link>
               </li>
               <li>
-                <Link to="/kontakt" className="text-sm hover:text-blue-400 transition-colors">
-                  Kontakt
+                <Link to="/impressum/mk" className="text-sm hover:text-blue-400 transition-colors">
+                  Impressum MK
+                </Link>
+              </li>
+              <li>
+                <Link to="/datenschutz" className="text-sm hover:text-blue-400 transition-colors">
+                  Datenschutz
                 </Link>
               </li>
             </ul>
@@ -91,20 +83,20 @@ const Footer = () => {
               <li className="flex items-start space-x-3">
                 <MapPin className="w-5 h-5 text-blue-400 flex-shrink-0 mt-0.5" />
                 <span className="text-sm">
-                  {companyInfo.address.street}<br />
-                  {companyInfo.address.city}
+                  {holding.address.street}<br />
+                  {holding.address.zip} {holding.address.city}
                 </span>
               </li>
               <li className="flex items-center space-x-3">
                 <Phone className="w-5 h-5 text-blue-400 flex-shrink-0" />
-                <a href={`tel:${companyInfo.phone}`} className="text-sm hover:text-blue-400 transition-colors">
-                  {companyInfo.phone}
+                <a href={`tel:${holding.contact.phone}`} className="text-sm hover:text-blue-400 transition-colors">
+                  {holding.contact.phone}
                 </a>
               </li>
               <li className="flex items-center space-x-3">
                 <Mail className="w-5 h-5 text-blue-400 flex-shrink-0" />
-                <a href={`mailto:${companyInfo.email}`} className="text-sm hover:text-blue-400 transition-colors">
-                  {companyInfo.email}
+                <a href={`mailto:${holding.contact.email}`} className="text-sm hover:text-blue-400 transition-colors">
+                  {holding.contact.email}
                 </a>
               </li>
             </ul>
@@ -113,18 +105,10 @@ const Footer = () => {
 
         {/* Bottom Bar */}
         <div className="mt-12 pt-8 border-t border-gray-800">
-          <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+          <div className="text-center">
             <p className="text-sm text-gray-400">
-              © {new Date().getFullYear()} {companyInfo.name}. Alle Rechte vorbehalten.
+              © {new Date().getFullYear()} {holding.name}. Alle Rechte vorbehalten.
             </p>
-            <div className="flex space-x-6">
-              <Link to="/impressum" className="text-sm text-gray-400 hover:text-blue-400 transition-colors">
-                Impressum
-              </Link>
-              <Link to="/datenschutz" className="text-sm text-gray-400 hover:text-blue-400 transition-colors">
-                Datenschutz
-              </Link>
-            </div>
           </div>
         </div>
       </div>

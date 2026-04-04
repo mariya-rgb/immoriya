@@ -1,339 +1,230 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Target, MapPin, Layers, Handshake, ChevronRight } from 'lucide-react';
-import { Button } from '../components/ui/button';
-import { Card, CardContent } from '../components/ui/card';
+import { ArrowRight, Building2, Wrench, TrendingUp, Building } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { useInView } from 'react-intersection-observer';
 import ImageCarousel from '../components/ImageCarousel';
-import { companyInfo, heroSlides, projectPlaceholders, companyValues } from '../data/mockData';
+import { companies, heroSlides, projectPlaceholders } from '../data/mockData';
 
 const Home = () => {
+  const [ref1, inView1] = useInView({ threshold: 0.3, triggerOnce: true });
+  const [ref2, inView2] = useInView({ threshold: 0.3, triggerOnce: true });
+  const [ref3, inView3] = useInView({ threshold: 0.3, triggerOnce: true });
+
+  const subsidiaries = [companies.energiya, companies.mynah, companies.mk];
   const iconMap = {
-    Target, MapPin, Layers, Handshake
+    energiya: Wrench,
+    mynah: TrendingUp,
+    mk: Building
   };
 
   return (
-    <div className="min-h-screen">
-      {/* Hero Carousel Section */}
+    <div className="min-h-screen bg-white">
+      {/* Hero Carousel - Fullscreen Album Style */}
       <ImageCarousel slides={heroSlides} autoplay={true} interval={6000} />
 
-      {/* Services Section */}
-      <section className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-              Unsere Leistungen in Osnabrück
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Von der Projektentwicklung bis zur Verwaltung – alle Immobilienkompetenze n unter einem Dach.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {services.map((service) => {
-              const Icon = iconMap[service.icon];
-              return (
-                <Card key={service.id} className="group hover:shadow-xl transition-all duration-300 border-gray-200 hover:border-blue-400">
-                  <CardContent className="p-8">
-                    <div className="w-14 h-14 bg-blue-50 rounded-lg flex items-center justify-center mb-6 group-hover:bg-blue-600 transition-colors">
-                      <Icon className="w-7 h-7 text-blue-600 group-hover:text-white transition-colors" />
-                    </div>
-                    <h3 className="text-xl font-bold text-gray-900 mb-3">
-                      {service.title}
-                    </h3>
-                    <p className="text-gray-600 mb-6 leading-relaxed">
-                      {service.shortDescription}
-                    </p>
-                    <ul className="space-y-2 mb-6">
-                      {service.features.slice(0, 3).map((feature, idx) => (
-                        <li key={idx} className="text-sm text-gray-600 flex items-start">
-                          <span className="text-blue-600 mr-2">•</span>
-                          {feature}
-                        </li>
-                      ))}
-                    </ul>
-                    <Link to={`/${service.slug}`} className="inline-flex items-center text-blue-600 font-medium hover:text-blue-700 transition-colors">
-                      Mehr erfahren
-                      <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-                    </Link>
-                  </CardContent>
-                </Card>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Company Structure Section */}
-      <section className="py-24 bg-gradient-to-br from-gray-50 to-blue-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-              Die immoriya Gruppe – Kompetenz unter einem Dach
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Als strategisch aufgestellte Holding bündeln wir verschiedene Immobilienkompetenzen in spezialisierten Gesellschaften.
-            </p>
-          </div>
-
-          {/* Holding Card */}
+      {/* Holding Introduction Section */}
+      <section className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-white to-gray-50">
+        <motion.div
+          ref={ref1}
+          initial={{ opacity: 0, y: 50 }}
+          animate={inView1 ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 1, ease: "easeOut" }}
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center"
+        >
           <div className="mb-12">
-            <Card className="border-2 border-blue-600 bg-white">
-              <CardContent className="p-10 text-center">
-                <h3 className="text-2xl font-bold text-gray-900 mb-3">
-                  {companyStructure.holding.name}
-                </h3>
-                <p className="text-gray-600 mb-4">
-                  {companyStructure.holding.description}
-                </p>
-                <div className="flex flex-wrap justify-center gap-3 mt-6">
-                  {companyStructure.holding.operations.map((op, idx) => (
-                    <span key={idx} className="px-4 py-2 bg-blue-50 text-blue-700 rounded-full text-sm font-medium">
-                      {op}
-                    </span>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
+            <img 
+              src="https://customer-assets.emergentagent.com/job_gruppe-osnabrueck/artifacts/bjvkd39u_69a21436-daff-4718-9fb3-cf55e72e960d.jpeg"
+              alt="immoriya Logo"
+              className="h-20 mx-auto mb-8"
+            />
           </div>
+          
+          <h2 className="text-5xl md:text-7xl font-bold text-gray-900 mb-8 leading-tight">
+            {companies.holding.tagline}
+          </h2>
+          
+          <p className="text-2xl md:text-3xl text-gray-600 mb-12 max-w-4xl mx-auto leading-relaxed">
+            {companies.holding.description}
+          </p>
 
-          {/* Subsidiaries */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {companyStructure.subsidiaries.map((subsidiary, idx) => (
-              <Card key={idx} className="hover:shadow-xl transition-all duration-300 border-gray-200">
-                <CardContent className="p-8">
-                  <div className="flex items-center justify-between mb-4">
-                    <h3 className="text-xl font-bold text-gray-900">
-                      {subsidiary.name}
-                    </h3>
-                    <span className="px-3 py-1 bg-blue-600 text-white rounded-full text-sm font-semibold">
-                      {subsidiary.ownership}
-                    </span>
-                  </div>
-                  <p className="text-gray-600 mb-6 leading-relaxed">
-                    {subsidiary.focus}
-                  </p>
-                  <ul className="space-y-2">
-                    {subsidiary.services.map((service, serviceIdx) => (
-                      <li key={serviceIdx} className="text-sm text-gray-600 flex items-start">
-                        <span className="text-blue-600 mr-2">•</span>
-                        {service}
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
-              </Card>
+          <div className="flex flex-wrap justify-center gap-4 mb-16">
+            {companies.holding.operations.map((op, idx) => (
+              <span 
+                key={idx}
+                className="px-6 py-3 bg-blue-100 text-blue-700 rounded-full text-lg font-medium"
+              >
+                {op}
+              </span>
             ))}
           </div>
 
-          <div className="text-center mt-12">
-            <Link to="/unternehmensgruppe">
-              <Button size="lg" variant="outline" className="border-blue-600 text-blue-600 hover:bg-blue-50">
-                Mehr zur Unternehmensgruppe
-                <ArrowRight className="w-5 h-5 ml-2" />
-              </Button>
-            </Link>
-          </div>
-        </div>
+          <Link to="/kontakt">
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="px-10 py-5 bg-blue-600 hover:bg-blue-700 text-white text-xl font-semibold rounded-full shadow-xl transition-all"
+            >
+              Jetzt Kontakt aufnehmen
+              <ArrowRight className="inline-block ml-3 w-6 h-6" />
+            </motion.button>
+          </Link>
+        </motion.div>
       </section>
 
-      {/* Why immoriya Section */}
-      <section className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-              Warum immoriya – Ihr Partner für Immobilienwerte
+      {/* Unternehmensgruppe - 3 Cards */}
+      <section className="min-h-screen flex items-center bg-white py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+          <motion.div
+            ref={ref2}
+            initial={{ opacity: 0, y: 50 }}
+            animate={inView2 ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 1 }}
+            className="text-center mb-16"
+          >
+            <h2 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
+              Die Unternehmensgruppe
             </h2>
-          </div>
+            <p className="text-2xl text-gray-600 max-w-3xl mx-auto">
+              Drei spezialisierte Gesellschaften – eine strategische Vision
+            </p>
+          </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
-            {whyImmoriya.map((item, idx) => {
-              const Icon = iconMap[item.icon];
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {subsidiaries.map((company, idx) => {
+              const Icon = iconMap[company.id];
               return (
-                <div key={idx} className="text-center">
-                  <div className="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-6">
-                    <Icon className="w-8 h-8 text-white" />
-                  </div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-3">
-                    {item.title}
-                  </h3>
-                  <p className="text-gray-600 leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
+                <motion.div
+                  key={company.id}
+                  initial={{ opacity: 0, y: 50 }}
+                  animate={inView2 ? { opacity: 1, y: 0 } : {}}
+                  transition={{ duration: 0.8, delay: idx * 0.2 }}
+                >
+                  <Link to={`/${company.id}`}>
+                    <div 
+                      className="group relative h-[600px] rounded-2xl overflow-hidden shadow-2xl cursor-pointer transform transition-all duration-500 hover:scale-105"
+                      style={{ 
+                        background: `linear-gradient(135deg, ${company.color}15 0%, ${company.color}05 100%)`
+                      }}
+                    >
+                      {/* Icon Background */}
+                      <div className="absolute top-8 right-8 w-20 h-20 rounded-full flex items-center justify-center"
+                        style={{ backgroundColor: `${company.color}20` }}
+                      >
+                        <Icon className="w-10 h-10" style={{ color: company.color }} />
+                      </div>
+
+                      {/* Content */}
+                      <div className="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/80 via-black/60 to-transparent text-white">
+                        <div className="mb-4">
+                          <span className="px-4 py-2 text-sm font-semibold rounded-full"
+                            style={{ backgroundColor: company.color }}
+                          >
+                            {company.ownership}
+                          </span>
+                        </div>
+                        
+                        <h3 className="text-3xl font-bold mb-3">
+                          {company.name}
+                        </h3>
+                        
+                        <p className="text-xl mb-4 opacity-90">
+                          {company.tagline}
+                        </p>
+                        
+                        <p className="text-gray-200 leading-relaxed mb-6">
+                          {company.description}
+                        </p>
+
+                        <div className="flex items-center text-white group-hover:translate-x-2 transition-transform">
+                          <span className="font-semibold">Mehr erfahren</span>
+                          <ArrowRight className="ml-2 w-5 h-5" />
+                        </div>
+                      </div>
+
+                      {/* Hover Overlay */}
+                      <div 
+                        className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                        style={{ 
+                          background: `linear-gradient(135deg, ${company.color}40 0%, ${company.color}20 100%)`
+                        }}
+                      />
+                    </div>
+                  </Link>
+                </motion.div>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* Projects Section */}
-      <section className="py-24 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-              Aktuelle Projekte – Immobilienwerte in der Entwicklung
+      {/* Referenzen Platzhalter - Album Style */}
+      <section className="min-h-screen flex items-center bg-gray-50 py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+          <motion.div
+            ref={ref3}
+            initial={{ opacity: 0, y: 50 }}
+            animate={inView3 ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 1 }}
+            className="text-center mb-16"
+          >
+            <h2 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
+              Unsere Referenzen
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Vom denkmalgeschützten Altbau bis zum modernen Neubau – unsere Projekte spiegeln die Vielfalt des Osnabrücker Immobilienmarktes wider.
+            <p className="text-2xl text-gray-600 max-w-3xl mx-auto">
+              Hochwertige Projektbilder und Details folgen in Kürze
             </p>
-          </div>
+          </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {projects.slice(0, 6).map((project) => (
-              <Card key={project.id} className="overflow-hidden group hover:shadow-xl transition-all duration-300">
-                <div className="relative h-64 overflow-hidden">
-                  <img 
-                    src={project.image} 
-                    alt={project.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                  />
-                  <div className="absolute top-4 right-4">
-                    <span className="px-3 py-1 bg-white/95 backdrop-blur-sm text-gray-900 rounded-full text-sm font-semibold">
-                      {project.status}
-                    </span>
-                  </div>
-                </div>
-                <CardContent className="p-6">
-                  <div className="flex items-center gap-2 text-sm text-gray-600 mb-2">
-                    <MapPin className="w-4 h-4" />
-                    {project.location}
-                  </div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-2">
-                    {project.title}
-                  </h3>
-                  <p className="text-gray-600 mb-4 leading-relaxed">
-                    {project.description}
-                  </p>
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm font-semibold text-blue-600">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {projectPlaceholders.map((project, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={inView3 ? { opacity: 1, scale: 1 } : {}}
+                transition={{ duration: 0.6, delay: idx * 0.15 }}
+                className="relative h-[500px] rounded-2xl overflow-hidden shadow-xl group"
+              >
+                <img 
+                  src={project.image}
+                  alt={project.title}
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent flex items-end">
+                  <div className="p-8 text-white">
+                    <span className="px-4 py-2 bg-white/20 backdrop-blur-sm rounded-full text-sm font-semibold mb-3 inline-block">
                       {project.type}
                     </span>
-                    <span className="text-sm text-gray-500">
-                      {project.year}
-                    </span>
+                    <h3 className="text-2xl font-bold mb-2">{project.title}</h3>
+                    <p className="text-gray-200">{project.description}</p>
                   </div>
-                </CardContent>
-              </Card>
+                </div>
+              </motion.div>
             ))}
           </div>
-
-          <div className="text-center mt-12">
-            <Link to="/projekte">
-              <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-white">
-                Alle Projekte ansehen
-                <ArrowRight className="w-5 h-5 ml-2" />
-              </Button>
-            </Link>
-          </div>
         </div>
       </section>
 
-      {/* Energiya Highlight Section */}
-      <section className="py-24 bg-gradient-to-br from-blue-600 to-blue-700 text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6">
-              Energiya – Expertise für energetische Sanierung
-            </h2>
-            <p className="text-xl mb-8 leading-relaxed opacity-95">
-              Für energetische Modernisierung, hochwertigen Ausbau und nachhaltige Sanierungskonzepte ist Energiya unsere spezialisierte Einheit. Mit eigenem Team und bewährten Partnern realisiert Energiya anspruchsvolle Modernisierungsprojekte – von der KfW-geförderten Dämmung bis zur kompletten Kernsanierung.
-            </p>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
-              <div className="bg-white/10 backdrop-blur-sm rounded-lg p-6 text-left">
-                <h3 className="font-bold text-lg mb-3">Energiya Leistungen:</h3>
-                <ul className="space-y-2">
-                  <li className="flex items-start">
-                    <span className="mr-2">•</span>
-                    Energetische Sanierung und Dämmung
-                  </li>
-                  <li className="flex items-start">
-                    <span className="mr-2">•</span>
-                    Dachausbau und Innenausbau
-                  </li>
-                  <li className="flex items-start">
-                    <span className="mr-2">•</span>
-                    Heizungsmodernisierung
-                  </li>
-                </ul>
-              </div>
-              <div className="bg-white/10 backdrop-blur-sm rounded-lg p-6 text-left">
-                <ul className="space-y-2 mt-8">
-                  <li className="flex items-start">
-                    <span className="mr-2">•</span>
-                    Fenster- und Fassadenerneuerung
-                  </li>
-                  <li className="flex items-start">
-                    <span className="mr-2">•</span>
-                    KfW-Förderberatung
-                  </li>
-                  <li className="flex items-start">
-                    <span className="mr-2">•</span>
-                    Kernsanierung
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            <a href="https://energiya.immoriya.de" target="_blank" rel="noopener noreferrer">
-              <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-blue-600">
-                Energiya entdecken
-                <ArrowRight className="w-5 h-5 ml-2" />
-              </Button>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* Osnabrück Section */}
-      <section className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div>
-              <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-                Verwurzelt in Osnabrück – Kompetenz für die Region
-              </h2>
-              <p className="text-lg text-gray-700 mb-6 leading-relaxed">
-                Seit Jahren entwickeln, sanieren und verwalten wir Immobilien in Osnabrück und der Region. Wir kennen die lokalen Besonderheiten, von den historischen Altbauten in der Innenstadt bis zu den Entwicklungsgebieten am Stadtrand.
-              </p>
-              <h3 className="text-2xl font-bold text-gray-900 mb-4">
-                Unsere Region:
-              </h3>
-              <p className="text-gray-700 mb-6 leading-relaxed">
-                Osnabrück Stadt und Landkreis, Georgsmarienhütte, Bad Iburg, Melle, Bramsche und angrenzende Gemeinden. Überall dort, wo lokale Marktkenntnis und schnelle Erreichbarkeit den Unterschied machen.
-              </p>
-              <h3 className="text-2xl font-bold text-gray-900 mb-4">
-                Marktverständnis, das sich auszahlt:
-              </h3>
-              <p className="text-gray-700 leading-relaxed">
-                Durch unsere Verwurzelung in der Region verstehen wir, welche Immobilien langfristig wertstabil sind, wo Entwicklungspotenzial liegt und wie sich Stadtteile entwickeln werden.
-              </p>
-            </div>
-            <div className="relative">
-              <img 
-                src="https://images.unsplash.com/photo-1698949042371-65ca368e0a6a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODh8MHwxfHNlYXJjaHwzfHxtb2Rlcm4lMjBhcmNoaXRlY3R1cmUlMjBidWlsZGluZyUyMGdlcm1hbnl8ZW58MHx8fHwxNzc1MjQ2OTQ0fDA&ixlib=rb-4.1.0&q=85"
-                alt="Osnabrück"
-                className="rounded-lg shadow-2xl"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Contact CTA Section */}
-      <section className="py-24 bg-gray-50">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-            Ihr Projekt – Unsere Kompetenz
+      {/* CTA Section */}
+      <section className="min-h-[60vh] flex items-center justify-center bg-gradient-to-br from-blue-600 via-blue-700 to-blue-800 text-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-20">
+          <h2 className="text-5xl md:text-6xl font-bold mb-8">
+            Lassen Sie uns sprechen
           </h2>
-          <p className="text-xl text-gray-600 mb-10 leading-relaxed">
-            Lassen Sie uns über Ihr Vorhaben sprechen. Ob Sanierung, Verkauf, Projektentwicklung oder Vermietung – wir finden die passende Lösung.
+          <p className="text-2xl mb-12 opacity-95 leading-relaxed">
+            Ob Sanierung, Projektentwicklung, Handel oder Verwaltung – 
+            wir finden die passende Lösung für Ihr Vorhaben.
           </p>
+          
           <Link to="/kontakt">
-            <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-white px-10 py-6 text-lg">
-              Jetzt Kontakt aufnehmen
-              <ArrowRight className="w-5 h-5 ml-2" />
-            </Button>
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="px-10 py-5 bg-white text-blue-600 text-xl font-semibold rounded-full shadow-2xl hover:shadow-3xl transition-all"
+            >
+              Kontakt aufnehmen
+              <ArrowRight className="inline-block ml-3 w-6 h-6" />
+            </motion.button>
           </Link>
         </div>
       </section>

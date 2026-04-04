@@ -6,7 +6,7 @@ import { Button } from './ui/button';
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isServicesOpen, setIsServicesOpen] = useState(false);
+  const [isCompaniesOpen, setIsCompaniesOpen] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
@@ -17,15 +17,10 @@ const Header = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const services = [
-    { name: 'Projektentwicklung', path: '/projektentwicklung-osnabrueck' },
-    { name: 'Neubau', path: '/neubau-osnabrueck' },
-    { name: 'Sanierung', path: '/sanierung-osnabrueck' },
-    { name: 'Energetische Sanierung', path: '/energetische-sanierung-osnabrueck' },
-    { name: 'Dachausbau & Innenausbau', path: '/dachausbau-innenausbau-osnabrueck' },
-    { name: 'Immobilienhandel', path: '/immobilienhandel-osnabrueck' },
-    { name: 'Immobilienverwaltung', path: '/immobilienverwaltung-osnabrueck' },
-    { name: 'Monteurvermietung', path: '/monteurvermietung-osnabrueck' }
+  const companies = [
+    { name: 'Energiya GmbH', path: '/energiya' },
+    { name: 'MYNAH GmbH', path: '/mynah' },
+    { name: 'MK Verwaltung vvGmbH', path: '/mk' }
   ];
 
   return (
@@ -47,61 +42,28 @@ const Header = () => {
           <nav className="hidden lg:flex items-center space-x-8">
             <div 
               className="relative group"
-              onMouseEnter={() => setIsServicesOpen(true)}
-              onMouseLeave={() => setIsServicesOpen(false)}
+              onMouseEnter={() => setIsCompaniesOpen(true)}
+              onMouseLeave={() => setIsCompaniesOpen(false)}
             >
               <button className="flex items-center space-x-1 text-gray-700 hover:text-blue-600 font-medium transition-colors">
-                <span>Leistungen</span>
+                <span>Unternehmensgruppe</span>
                 <ChevronDown className="w-4 h-4" />
               </button>
               
-              {isServicesOpen && (
-                <div className="absolute top-full left-0 mt-2 w-72 bg-white rounded-lg shadow-lg border border-gray-100 py-2">
-                  {services.map((service) => (
+              {isCompaniesOpen && (
+                <div className="absolute top-full left-0 mt-2 w-64 bg-white rounded-lg shadow-lg border border-gray-100 py-2">
+                  {companies.map((company) => (
                     <Link
-                      key={service.path}
-                      to={service.path}
+                      key={company.path}
+                      to={company.path}
                       className="block px-4 py-2.5 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors"
                     >
-                      {service.name}
+                      {company.name}
                     </Link>
                   ))}
                 </div>
               )}
             </div>
-
-            <Link 
-              to="/unternehmensgruppe" 
-              className={`font-medium transition-colors ${
-                location.pathname === '/unternehmensgruppe' 
-                  ? 'text-blue-600' 
-                  : 'text-gray-700 hover:text-blue-600'
-              }`}
-            >
-              Unternehmensgruppe
-            </Link>
-
-            <Link 
-              to="/projekte" 
-              className={`font-medium transition-colors ${
-                location.pathname === '/projekte' 
-                  ? 'text-blue-600' 
-                  : 'text-gray-700 hover:text-blue-600'
-              }`}
-            >
-              Projekte
-            </Link>
-
-            <Link 
-              to="/ueber-uns" 
-              className={`font-medium transition-colors ${
-                location.pathname === '/ueber-uns' 
-                  ? 'text-blue-600' 
-                  : 'text-gray-700 hover:text-blue-600'
-              }`}
-            >
-              Über uns
-            </Link>
 
             <Link 
               to="/kontakt" 
@@ -143,43 +105,19 @@ const Header = () => {
         <div className="lg:hidden bg-white border-t border-gray-100">
           <div className="px-4 py-4 space-y-3">
             <div className="space-y-2">
-              <div className="font-semibold text-gray-900 text-sm mb-2">Leistungen</div>
-              {services.map((service) => (
+              <div className="font-semibold text-gray-900 text-sm mb-2">Unternehmensgruppe</div>
+              {companies.map((company) => (
                 <Link
-                  key={service.path}
-                  to={service.path}
+                  key={company.path}
+                  to={company.path}
                   className="block pl-4 py-2 text-gray-600 hover:text-blue-600 transition-colors"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
-                  {service.name}
+                  {company.name}
                 </Link>
               ))}
             </div>
             
-            <Link
-              to="/unternehmensgruppe"
-              className="block py-2 text-gray-700 hover:text-blue-600 font-medium transition-colors"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              Unternehmensgruppe
-            </Link>
-
-            <Link
-              to="/projekte"
-              className="block py-2 text-gray-700 hover:text-blue-600 font-medium transition-colors"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              Projekte
-            </Link>
-
-            <Link
-              to="/ueber-uns"
-              className="block py-2 text-gray-700 hover:text-blue-600 font-medium transition-colors"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              Über uns
-            </Link>
-
             <Link
               to="/kontakt"
               className="block py-2 text-gray-700 hover:text-blue-600 font-medium transition-colors"
