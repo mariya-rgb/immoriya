@@ -205,4 +205,3 @@ const CompanyPage = () => {
 };
 
 export default CompanyPage;
-port default CompanyPage;

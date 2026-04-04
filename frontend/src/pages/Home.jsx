@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Building2, Wrench, TrendingUp, Building } from 'lucide-react';
+import { ArrowRight, Wrench, TrendingUp, Building } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import ImageCarousel from '../components/ImageCarousel';
@@ -20,10 +20,10 @@ const Home = () => {
 
   return (
     <div className="min-h-screen bg-white">
-      {/* Hero Carousel - Fullscreen Album Style */}
+      {/* Hero Carousel */}
       <ImageCarousel slides={heroSlides} autoplay={true} interval={6000} />
 
-      {/* Holding Introduction Section */}
+      {/* Holding Introduction */}
       <section className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-white to-gray-50">
         <motion.div
           ref={ref1}
@@ -72,7 +72,7 @@ const Home = () => {
         </motion.div>
       </section>
 
-      {/* Unternehmensgruppe - 3 Cards */}
+      {/* Unternehmensgruppe */}
       <section className="min-h-screen flex items-center bg-white py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <motion.div
@@ -107,14 +107,12 @@ const Home = () => {
                         background: `linear-gradient(135deg, ${company.color}15 0%, ${company.color}05 100%)`
                       }}
                     >
-                      {/* Icon Background */}
                       <div className="absolute top-8 right-8 w-20 h-20 rounded-full flex items-center justify-center"
                         style={{ backgroundColor: `${company.color}20` }}
                       >
                         <Icon className="w-10 h-10" style={{ color: company.color }} />
                       </div>
 
-                      {/* Content */}
                       <div className="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/80 via-black/60 to-transparent text-white">
                         <div className="mb-4">
                           <span className="px-4 py-2 text-sm font-semibold rounded-full"
@@ -124,25 +122,24 @@ const Home = () => {
                           </span>
                         </div>
                         
-                        <h3 className="text-3xl font-bold mb-3">
+                        <h3 className="text-2xl font-bold mb-2">
                           {company.name}
                         </h3>
                         
-                        <p className="text-xl mb-4 opacity-90">
+                        <p className="text-lg mb-3 opacity-90">
                           {company.tagline}
                         </p>
                         
-                        <p className="text-gray-200 leading-relaxed mb-6">
+                        <p className="text-sm text-gray-200 leading-relaxed mb-4">
                           {company.description}
                         </p>
 
-                        <div className="flex items-center text-white group-hover:translate-x-2 transition-transform">
+                        <div className="flex items-center text-white group-hover:translate-x-2 transition-transform text-sm">
                           <span className="font-semibold">Mehr erfahren</span>
-                          <ArrowRight className="ml-2 w-5 h-5" />
+                          <ArrowRight className="ml-2 w-4 h-4" />
                         </div>
                       </div>
 
-                      {/* Hover Overlay */}
                       <div 
                         className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
                         style={{ 
@@ -158,7 +155,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Referenzen Platzhalter - Album Style */}
+      {/* Portfolio */}
       <section className="min-h-screen flex items-center bg-gray-50 py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <motion.div
@@ -205,7 +202,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* CTA Section */}
+      {/* CTA */}
       <section className="min-h-[60vh] flex items-center justify-center bg-gradient-to-br from-blue-600 via-blue-700 to-blue-800 text-white">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-16">
           <h2 className="text-3xl md:text-4xl font-bold mb-6">
@@ -227,12 +224,6 @@ const Home = () => {
           </Link>
         </div>
       </section>
-    </div>
-  );
-};
-
-export default Home;
-section>
     </div>
   );
 };
