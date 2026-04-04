@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MessageSquare, Mail, Phone, MapPin, Send } from 'lucide-react';
+import { MessageSquare, Mail, Phone, MapPin, Send, Loader2 } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Card, CardContent } from '../components/ui/card';
 import { Input } from '../components/ui/input';
@@ -8,9 +8,12 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '.
 import { companies } from '../data/mockData';
 import { useToast } from '../hooks/use-toast';
 
+const API_URL = process.env.REACT_APP_BACKEND_URL;
+
 const Contact = () => {
   const { toast } = useToast();
   const holding = companies.holding;
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Scroll to top on mount
   React.useEffect(() => {
@@ -24,24 +27,49 @@ const Contact = () => {
     message: ''
   });
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Mock form submission
-    console.log('Form submitted:', formData);
+    setIsSubmitting(true);
     
-    toast({
-      title: "Anfrage versendet!",
-      description: "Wir melden uns in Kürze bei Ihnen.",
-    });
+    try {
+      const response = await fetch(`${API_URL}/api/contact`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
+      
+      if (!response.ok) {
+        throw new Error('Fehler beim Senden');
+      }
+      
+      const result = await response.json();
+      
+      toast({
+        title: "Anfrage erfolgreich versendet!",
+        description: result.message || "Wir melden uns in Kürze bei Ihnen.",
+      });
 
-    // Reset form
-    setFormData({
-      name: '',
-      email: '',
-      phone: '',
-      subject: '',
-      message: ''
-    });
+      // Reset form
+      setFormData({
+        name: '',
+        email: '',
+        phone: '',
+        subject: '',
+        message: ''
+      });
+      
+    } catch (error) {
+      console.error('Contact form error:', error);
+      toast({
+        title: "Fehler",
+        description: "Ihre Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder kontaktieren Sie uns direkt.",
+        variant: "destructive"
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleChange = (e) => {
@@ -171,9 +199,20 @@ const Contact = () => {
                       type="submit" 
                       size="lg" 
                       className="w-full bg-blue-600 hover:bg-blue-700 text-white"
+                      disabled={isSubmitting}
+                      data-testid="contact-submit-btn"
                     >
-                      Nachricht senden
-                      <Send className="w-5 h-5 ml-2" />
+                      {isSubmitting ? (
+                        <>
+                          <Loader2 className="w-5 h-5 mr-2 animate-spin" />
+                          Wird gesendet...
+                        </>
+                      ) : (
+                        <>
+                          Nachricht senden
+                          <Send className="w-5 h-5 ml-2" />
+                        </>
+                      )}
                     </Button>
 
                     <p className="text-sm text-gray-500 text-center">
@@ -298,7 +337,7 @@ const Contact = () => {
                   Google Maps Integration
                 </p>
                 <p className="text-sm text-gray-500 mt-2">
-                  {companyInfo.address.street}, {companyInfo.address.city}
+                  {holding.address.street}, {holding.address.city}
                 </p>
               </div>
             </div>

@@ -2,222 +2,127 @@
 
 ## Projektübersicht
 **Projektname**: immoriya Holding Website
-**Datum**: Januar 2026
-**Status**: Frontend MVP Complete
+**Datum**: April 2026
+**Status**: Frontend MVP + Backend Kontaktformular implementiert
 
 ## Original Problem Statement
-Erstelle eine hochwertige, moderne, vertrauensbildende Website für die Holding „immoriya Projektentwicklung GmbH" mit Fokus auf Osnabrück und Umgebung.
+Erstelle eine premium, elegante Real Estate Holding Website für "immoriya Projektentwicklung GmbH" in Osnabrück. Das Design muss visuell dem interaktiven Album-Stil Layout von "Google Stitch" ähneln (große Bilder, horizontales Scrollen, sehr visuell). Es fungiert als digitale Visitenkarte, NICHT als direktes Verkaufstool (KEINE aggressiven Sales CTAs).
 
-Die Website soll als HAUPTSEITE der Unternehmensgruppe fungieren und die Submarke Energiya strategisch einordnen.
+**Unternehmensstruktur (korrigiert)**:
+- **immoriya** (Strategische Holding ONLY) - Keine operative Tätigkeit
+- **Energiya GmbH** (100% Tochter) - Energetische Sanierung für Dritte
+- **MK Immobilienverwaltung GmbH** (100% Tochter) - Verwaltung EIGENER Immobilien + Monteurunterkünfte
+- **MYNAH GmbH** (51% Beteiligung) - Immobilienhandel & Fix&Flip & Zwangsversteigerungen
 
 ## Architektur
 **Tech Stack**:
-- Frontend: React 19, Tailwind CSS, shadcn/ui Components
-- Backend: FastAPI (noch nicht implementiert)
-- Database: MongoDB (noch nicht implementiert)
+- Frontend: React 19, Tailwind CSS, shadcn/ui, embla-carousel-react (Google Stitch Style)
+- Backend: FastAPI mit MongoDB
+- Database: MongoDB
 - Deployment: Emergent Platform
-
-## User Personas
-1. **Immobilieneigentümer** - Benötigen Sanierung/Modernisierung
-2. **Immobilienverkäufer** - Möchten Objekte verkaufen
-3. **Investoren/Kapitalpartner** - Suchen Beteiligungsmöglichkeiten
-4. **Käufer** - Interessiert an entwickelten Immobilien
-5. **B2B-Partner** - Makler, Architekten, Handwerker, Banken
-6. **Gewerbemieter** - Monteurzimmer/Kurzzeitmiete
 
 ## Kernfunktionalitäten
 
-### ✅ Was wurde implementiert (Januar 2026)
+### ✅ Implementiert (April 2026)
 
-#### 1. Frontend-Struktur
-- **Startseite (Home)**
-  - Hero Section mit klarer Positionierung
-  - Leistungsübersicht (8 Services Cards)
-  - Unternehmensgruppen-Visualisierung
-  - "Warum immoriya" Section (5 Argumente)
-  - Projektgalerie (6 Projekte)
-  - Energiya Highlight Section
-  - Osnabrück-Lokalbezug Section
-  - Kontakt CTA
+#### 1. Frontend - Google Stitch Album Style
+- **Home Page**: Hero Carousel mit 4 Bildern von Mariya Düselder
+- **Holding Section**: Nur strategische Führung (keine operative Tätigkeit)
+- **Unternehmensgruppe**: Dynamische CompanyPage für alle Subsidiaries
+- **Album-Style UI**: Horizontales Scrolling mit embla-carousel-react
 
-- **Leistungsseiten (8 Seiten)**
-  - Projektentwicklung Osnabrück
-  - Neubau Osnabrück
-  - Sanierung Osnabrück
-  - Energetische Sanierung Osnabrück
-  - Dachausbau & Innenausbau Osnabrück
-  - Immobilienhandel Osnabrück
-  - Immobilienverwaltung Osnabrück
-  - Monteurvermietung Osnabrück
-  - Jeweils mit: Hero, Features, FAQs, Sidebar-CTA
+#### 2. Company Pages (Dynamisch)
+- **Energiya GmbH**: Energetische Sanierung, Link zu energiya.immoriya.de
+- **MYNAH GmbH**: Immobilienhandel, Fix&Flip, Zwangsversteigerungen
+- **MK Immobilienverwaltung GmbH**: Eigene Immobilien, Monteurunterkünfte
 
-- **Unternehmensgruppe**
-  - Holding-Visualisierung
-  - 3 Tochtergesellschaften (Energiya, MK, MYNAH)
-  - Vorteile der Holding-Struktur
-  
-- **Projekte**
-  - 6 Referenzprojekte mit Details
-  - Status-Filter (In Planung, In Umsetzung, Abgeschlossen)
-  - Projekttypen-Übersicht
+#### 3. Kontaktseite
+- Vollständiges Kontaktformular
+- WhatsApp-Button (+491725606623)
+- Direkter Kontakt mit korrekten E-Mails
+- Öffnungszeiten
 
-- **Über uns**
-  - Unternehmensgeschichte
-  - Werte und Arbeitsweise
-  - Fotos der Geschäftsführerin (4 Bilder integriert)
+#### 4. Backend - Contact Form API
+- **POST /api/contact**: Speichert Anfragen in MongoDB
+- **GET /api/contact/inquiries**: Admin-Endpoint für alle Anfragen
+- Automatisches Routing basierend auf Betreff:
+  - sanierung → energiya@immoriya.de
+  - verkauf → mynah@immoriya.de
+  - monteurvermietung → buchung@mkimmobilienverwaltung.de
+  - sonstiges → mariya@immoriya.de
+- SendGrid-Integration vorbereitet (benötigt API-Key)
 
-- **Kontakt**
-  - Kontaktformular (Mock)
-  - Direktkontakt-Informationen
-  - Google Maps Platzhalter
-  - Öffnungszeiten
+#### 5. Impressum & Datenschutz
+- Kombinierte Seite, lädt von oben nach unten
+- Korrekte HRB-Nummern für alle Firmen
 
-#### 2. Design System
-- **Farben**: 
-  - Primary: #3498DB (Blue)
-  - Secondary: #000000 (Black)
-  - Background: #FFFFFF (White)
-  - Accents: Blue-50, Gray-50
-  
-- **Typografie**: System Fonts (Inter fallback)
+#### 6. Design
+- 30% kleinerer Text, elegant
+- Keine aggressiven Sales CTAs
+- WhatsApp Integration
+- Realistische deutsche Backsteingebäude-Bilder
 
-- **Komponenten**: 
-  - shadcn/ui Cards
-  - shadcn/ui Buttons
-  - shadcn/ui Accordion (FAQs)
-  - shadcn/ui Select, Input, Textarea
-  - Custom Header mit Dropdown-Navigation
-  - Custom Footer mit 4-Spalten-Layout
+### ⏳ Ausstehend
 
-#### 3. Mock Data
-Alle Daten sind aktuell in `/app/frontend/src/data/mockData.js`:
-- Unternehmensinformationen
-- 8 Services mit Details
-- Unternehmensstruktur (Holding + 3 Subsidiaries)
-- 5 "Warum immoriya" Argumente
-- 6 Projekte
-- FAQs für Services
-- Testimonials
+#### P0 (Kritisch)
+- [x] ~~Backend für Kontaktformular~~ ✅
+- [ ] SendGrid API-Key für E-Mail-Versand (vom Nutzer benötigt)
+- [ ] Google Maps Integration
 
-#### 4. Assets Integration
-- Logo: Integriert
-- Geschäftsführerin Fotos: 4 Bilder integriert
-- Architekturbilder: 15 hochwertige Unsplash/Pexels Bilder
+#### P1 (Nach Go-Live)
+- [ ] CMS-fähige Struktur für Projektreferenzen
+- [ ] SEO Meta Tags
+- [ ] Schema.org Markup
 
-### ⏳ Was noch zu implementieren ist
+#### P2 (Nice to have)
+- [ ] Admin Panel
+- [ ] Newsletter Integration
 
-#### Backend Development (Phase 2)
-1. **API Endpoints**
-   - POST /api/contact - Kontaktformular-Submission
-   - GET /api/projects - Projekte abrufen
-   - GET /api/services - Services abrufen
-   - POST /api/newsletter - Newsletter-Anmeldung (optional)
+## API Endpoints
 
-2. **Database Models**
-   - Contact Submissions
-   - Projects
-   - Services (falls CMS gewünscht)
+| Endpoint | Method | Beschreibung |
+|----------|--------|--------------|
+| `/api/contact` | POST | Kontaktformular absenden |
+| `/api/contact/inquiries` | GET | Alle Anfragen abrufen |
+| `/api/status` | GET/POST | Health Check |
 
-3. **Email Integration**
-   - Kontaktformular → Email-Versand
-   - Empfangsbestätigung an Absender
+## Datenmodelle
 
-4. **Content Management**
-   - Admin Panel für Projekte (optional)
-   - Bildupload für Projekte
+### ContactInquiry
+```json
+{
+  "id": "uuid",
+  "name": "string",
+  "email": "string",
+  "phone": "string (optional)",
+  "subject": "string",
+  "message": "string",
+  "company_id": "string (optional)",
+  "recipient_email": "string",
+  "status": "pending|saved|sent",
+  "email_sent": "boolean",
+  "created_at": "datetime"
+}
+```
 
-#### Weitere Features (Phase 3)
-- Google Maps Integration (echte Karte statt Platzhalter)
-- SEO Optimierung:
-  - Meta Tags für alle Seiten
-  - Schema.org Markup (LocalBusiness, Organization)
-  - Sitemap.xml
-  - robots.txt
-- Analytics Integration (Google Analytics / Matomo)
-- Cookie Consent Banner (DSGVO)
-- Impressum & Datenschutz (finale Texte)
-- Performance Optimierung
-  - Image Lazy Loading
-  - Code Splitting
+## Firmen-Kontaktdaten
 
-## SEO-Strategie
-**Ziel**: Lokale Sichtbarkeit in Osnabrück
+| Firma | E-Mail | Adresse |
+|-------|--------|---------|
+| immoriya (Holding) | mariya@immoriya.de | Dammstraße 2, 49084 Osnabrück |
+| Energiya GmbH | energiya@immoriya.de | Pagenstecherstraße 65 A, 49090 Osnabrück |
+| MYNAH GmbH | mynah@immoriya.de | Pagenstecherstraße 65 A, 49090 Osnabrück |
+| MK Immobilienverwaltung GmbH | buchung@mkimmobilienverwaltung.de | Darumer Straße 16B, 49086 Osnabrück |
 
-**Keywords**:
-- Projektentwicklung Osnabrück
-- Bauträger Osnabrück
-- Neubau Osnabrück
-- Sanierung Osnabrück
-- Altbausanierung Osnabrück
-- Energetische Sanierung Osnabrück
-- Dachausbau Osnabrück
-- Innenausbau Osnabrück
-- Immobilienhandel Osnabrück
-- Immobilienverwaltung Osnabrück
-- Monteurzimmer Osnabrück
+**Telefon/WhatsApp**: +49 172 560 66 23
 
-**URL-Struktur**: Alle URLs SEO-optimiert mit lokalem Bezug
-- /projektentwicklung-osnabrueck
-- /neubau-osnabrueck
-- etc.
-
-## Content Placeholders
-**Zu ersetzen durch echte Daten**:
-- [ ] Firmenadresse (aktuell: "Musterstraße XX, 49074 Osnabrück")
-- [ ] Telefonnummer (aktuell: "+49 541 XXX XXXX")
-- [ ] E-Mail (aktuell korrekt: "kontakt@immoriya.de")
-- [ ] Impressum Volltext
-- [ ] Datenschutz Volltext
-- [ ] Öffnungszeiten (aktuell Mock)
-
-## Prioritized Backlog
-
-### P0 (Kritisch - vor Go-Live)
-1. Echte Kontaktdaten einpflegen
-2. Impressum & Datenschutz finalisieren
-3. Backend für Kontaktformular
-4. Google Maps Integration
-5. Cookie Consent Banner
-
-### P1 (Hoch - nach Go-Live)
-1. SEO Meta Tags vervollständigen
-2. Schema.org Markup
-3. Analytics Integration
-4. Performance Optimierung
-5. Weitere Projektbilder hochladen
-
-### P2 (Medium - Nice to have)
-1. Admin Panel für Projekte
-2. Blog/Ratgeber Section
-3. Newsletter Integration
-4. Social Media Integration
-5. Testimonials Slider
-6. Video-Intros für Services
-
-## Next Steps
-1. **Content Review**: Kunde prüft alle Texte und Bilder
-2. **Kontaktdaten**: Finale Adressen, Telefon, E-Mail einpflegen
-3. **Backend Development**: Kontaktformular-API implementieren
-4. **Testing**: Cross-Browser Testing, Mobile Testing
-5. **SEO**: Meta Tags und Schema Markup hinzufügen
-6. **Go-Live**: Domain-Verbindung, SSL, DNS
-
-## Design Guidelines
-- **Hochwertig**: Premium-Look, kein Handwerker-Feeling
-- **Modern**: Klare Typografie, viel Weißraum
-- **Vertrauensstark**: Professionelle Bildsprache
-- **Lokal**: Osnabrück-Bezug durchgängig
-- **Unternehmerisch**: Schnell, pragmatisch, kompetent
-
-## Technische Notizen
-- Hot Reload aktiv für Frontend
-- Alle shadcn Components in `/app/frontend/src/components/ui/`
-- Logo Blue: #3498DB
-- Mobile-First Approach
-- Keine npm verwenden, nur yarn
-- Backend URL über .env: REACT_APP_BACKEND_URL
+## Technische Hinweise
+- Frontend URL: REACT_APP_BACKEND_URL aus .env
+- Backend läuft auf Port 8001
+- MongoDB: MONGO_URL aus backend/.env
+- SendGrid: Benötigt SENDGRID_API_KEY und SENDER_EMAIL in backend/.env
 
 ---
 
-**Letztes Update**: Januar 2026
-**Version**: 1.0 (Frontend MVP)
+**Letztes Update**: April 2026
+**Version**: 2.0 (Frontend MVP + Backend Contact Form)
