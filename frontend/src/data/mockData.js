@@ -181,7 +181,7 @@ export const projectPlaceholders = [
   {
     title: "Klinkergebäude",
     type: "Mehrfamilienhaus",
-    image: "https://images.unsplash.com/photo-1658493313442-d95d283c9e92?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODF8MHwxfHNlYXJjaHw0fHxnZXJtYW4lMjBhcGFydG1lbnQlMjBidWlsZGluZyUyMGJyaWNrfGVufDB8fHx8MTc3NTMwNjcwNHww&ixlib=rb-4.1.0&q=85",
+    image: "https://customer-assets.emergentagent.com/job_57d8a4c9-6e2f-4e0d-8762-b72128e24d27/artifacts/7o6oz2u7_IMG_1683.png",
     description: "Gepflegte Wohnanlage"
   },
   {
