@@ -38,18 +38,18 @@ const ImageCarousel = ({ slides, autoplay = true, interval = 5000 }) => {
   }, [autoplay, interval, emblaApi]);
 
   return (
-    <div className="relative w-full h-screen">
+    <div className="relative w-full min-h-[60vh] md:min-h-[70vh] lg:min-h-[80vh] bg-gray-900">
       <div className="overflow-hidden h-full" ref={emblaRef}>
         <div className="flex h-full">
           {slides.map((slide, index) => (
-            <div key={index} className="flex-[0_0_100%] min-w-0 relative">
-              <div className="absolute inset-0">
+            <div key={index} className="flex-[0_0_100%] min-w-0 relative min-h-[60vh] md:min-h-[70vh] lg:min-h-[80vh]">
+              <div className="absolute inset-0 flex items-center justify-center">
                 <img
                   src={slide.image}
                   alt={slide.title}
-                  className="w-full h-full object-cover object-[center_25%] md:object-[center_30%] lg:object-[center_25%]"
+                  className="max-w-full max-h-full w-auto h-auto object-contain"
                 />
-                <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-transparent"></div>
+                <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent"></div>
               </div>
               
               <AnimatePresence mode="wait">

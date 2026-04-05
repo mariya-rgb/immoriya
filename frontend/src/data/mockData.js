@@ -22,8 +22,8 @@ export const companies = {
       ceo: "Mariya Düselder",
       registerCourt: "Amtsgericht Osnabrück",
       registerNumber: "HRB 213031",
-      ustId: "[Wird nachgereicht]",
-      steuernummer: "[Wird nachgereicht]"
+      ustId: "DE321256963",
+      steuernummer: "66/200/67526"
     },
     operations: [
       "Strategische Holding-Führung"
@@ -53,8 +53,8 @@ export const companies = {
       ceo: "Mariya Düselder",
       registerCourt: "Amtsgericht Osnabrück",
       registerNumber: "HRB 222340",
-      ustId: "[Wird nachgereicht]",
-      steuernummer: "[Wird nachgereicht]"
+      ustId: "DE321256963",
+      steuernummer: "66/200/77343"
     },
     services: [
       "Energetische Sanierung",
@@ -89,8 +89,8 @@ export const companies = {
       ceo: "Mariya Düselder",
       registerCourt: "Amtsgericht Osnabrück",
       registerNumber: "HRB 219390",
-      ustId: "[Wird nachgereicht]",
-      steuernummer: "[Wird nachgereicht]"
+      ustId: "DE321256963",
+      steuernummer: "66/200/77394"
     },
     services: [
       "Immobilienankauf",
@@ -125,8 +125,8 @@ export const companies = {
       ceo: "Mariya Düselder",
       registerCourt: "Amtsgericht Osnabrück",
       registerNumber: "HRB 215214",
-      ustId: "[Wird nachgereicht]",
-      steuernummer: "[Wird nachgereicht]"
+      ustId: "DE321256963",
+      steuernummer: "66/200/38585"
     },
     services: [
       "Verwaltung eigener Wohnimmobilien",
