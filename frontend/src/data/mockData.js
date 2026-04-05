@@ -193,7 +193,7 @@ export const projectPlaceholders = [
   {
     title: "Einfamilienhaus",
     type: "Wohnimmobilie",
-    image: "https://customer-assets.emergentagent.com/job_57d8a4c9-6e2f-4e0d-8762-b72128e24d27/artifacts/jkhoo3tw_IMG_1680.png",
+    image: "https://customer-assets.emergentagent.com/job_57d8a4c9-6e2f-4e0d-8762-b72128e24d27/artifacts/u8t9d57i_IMG_1681.png",
     description: "Solide Bausubstanz"
   },
   {
