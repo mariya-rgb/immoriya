@@ -38,7 +38,7 @@ const Footer = () => {
               </li>
               <li>
                 <Link to="/mk" className="text-sm hover:text-blue-400 transition-colors">
-                  MK Verwaltung vvGmbH
+                  MK Immobilienverwaltung GmbH
                 </Link>
               </li>
             </ul>

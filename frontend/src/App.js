@@ -5,6 +5,7 @@ import { HelmetProvider } from "react-helmet-async";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import CookieConsent from "./components/CookieConsent";
+import ScrollToTop from "./components/ScrollToTop";
 import Home from "./pages/Home";
 import CompanyPage from "./pages/CompanyPage";
 import ImpressumDatenschutz from "./pages/ImpressumCompany";
@@ -17,6 +18,7 @@ function App() {
     <HelmetProvider>
       <div className="App">
         <BrowserRouter>
+          <ScrollToTop />
           <Header />
           <Routes>
             <Route path="/" element={<Home />} />

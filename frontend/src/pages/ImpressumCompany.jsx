@@ -1,18 +1,19 @@
 import React, { useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, useLocation } from 'react-router-dom';
 import { companies } from '../data/mockData';
 import SEOHead from '../components/SEOHead';
 
 const ImpressumDatenschutz = () => {
   const { companyId } = useParams();
+  const location = useLocation();
   const companyList = companyId 
     ? [companies[companyId]]
     : [companies.holding, companies.energiya, companies.mynah, companies.mk];
 
   useEffect(() => {
-    // Scroll to top when page loads
-    window.scrollTo(0, 0);
-  }, []);
+    // Scroll to top when page loads or route changes
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [location.pathname, companyId]);
 
   return (
     <div className="min-h-screen pt-20 bg-gray-50">
