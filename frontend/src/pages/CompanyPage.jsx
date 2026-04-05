@@ -59,6 +59,14 @@ const CompanyPage = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
+            {company.logo && (
+              <img 
+                src={company.logo} 
+                alt={`${company.name} Logo`}
+                className="h-24 md:h-32 mx-auto mb-8 object-contain"
+              />
+            )}
+            
             <span 
               className="px-6 py-3 rounded-full text-white font-semibold text-lg inline-block mb-8"
               style={{ backgroundColor: company.color }}

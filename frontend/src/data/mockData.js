@@ -38,6 +38,7 @@ export const companies = {
     tagline: "Energetische Sanierung & Modernisierung",
     description: "Energiya ist spezialisiert auf energetische Sanierungen, Modernisierung und hochwertigen Ausbau für Dritte. Besuchen Sie auch energiya.immoriya.de für weitere Informationen.",
     subdomain: "https://energiya.immoriya.de",
+    logo: "https://customer-assets.emergentagent.com/job_57d8a4c9-6e2f-4e0d-8762-b72128e24d27/artifacts/zwtq035c_75AF297F-D30A-4058-BB93-66F311721A70.png",
     address: {
       street: "Pagenstecherstraße 65 A",
       zip: "49090",
@@ -74,6 +75,7 @@ export const companies = {
     ownership: "51% Beteiligung",
     tagline: "Immobilienhandel & Fix & Flip",
     description: "MYNAH fokussiert sich auf Immobilienhandel, Fix & Flip Projekte und Zwangsversteigerungen mit Wertsteigerungspotenzial.",
+    logo: "https://customer-assets.emergentagent.com/job_57d8a4c9-6e2f-4e0d-8762-b72128e24d27/artifacts/rny8g9d2_IMG_1679.png",
     address: {
       street: "Pagenstecherstraße 65 A",
       zip: "49090",
@@ -110,6 +112,7 @@ export const companies = {
     ownership: "100% Tochter",
     tagline: "Verwaltung eigener Immobilien",
     description: "Die MK Immobilienverwaltung GmbH verwaltet ausschließlich die eigenen Wohn- und Gewerbeimmobilien der Unternehmensgruppe. Zusätzlich bieten wir Kurzzeitvermietung und Monteurunterkünfte für Firmenkunden an.",
+    logo: "https://customer-assets.emergentagent.com/job_57d8a4c9-6e2f-4e0d-8762-b72128e24d27/artifacts/ljhiiqp6_IMG_1678.png",
     address: {
       street: "Darumer Straße 16B",
       zip: "49086",
