@@ -47,7 +47,7 @@ const ImageCarousel = ({ slides, autoplay = true, interval = 5000 }) => {
                 <img
                   src={slide.image}
                   alt={slide.title}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-[center_25%] md:object-[center_30%] lg:object-[center_25%]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-transparent"></div>
               </div>
