@@ -191,9 +191,9 @@ export const projectPlaceholders = [
     description: "Clean renoviertes Bad"
   },
   {
-    title: "Wohngebäude",
+    title: "Einfamilienhaus",
     type: "Wohnimmobilie",
-    image: "https://images.unsplash.com/photo-1610835821018-0812145a8047?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODF8MHwxfHNlYXJjaHwxfHxnZXJtYW4lMjBhcGFydG1lbnQlMjBidWlsZGluZyUyMGJyaWNrfGVufDB8fHx8MTc3NTMwNjcwNHww&ixlib=rb-4.1.0&q=85",
+    image: "https://customer-assets.emergentagent.com/job_57d8a4c9-6e2f-4e0d-8762-b72128e24d27/artifacts/jkhoo3tw_IMG_1680.png",
     description: "Solide Bausubstanz"
   },
   {
