@@ -205,7 +205,7 @@ export const projectPlaceholders = [
   {
     title: "Stadtimmobilie",
     type: "Mehrfamilienhaus",
-    image: "https://images.unsplash.com/photo-1750085910225-0cd485e19f7f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODF8MHwxfHNlYXJjaHwyfHxnZXJtYW4lMjBhcGFydG1lbnQlMjBidWlsZGluZyUyMGJyaWNrfGVufDB8fHx8MTc3NTMwNjcwNHww&ixlib=rb-4.1.0&q=85",
+    image: "https://customer-assets.emergentagent.com/job_57d8a4c9-6e2f-4e0d-8762-b72128e24d27/artifacts/rpzj994m_IMG_1750.jpeg",
     description: "Zentrale Lage"
   }
 ];
