@@ -7,6 +7,7 @@ import { Textarea } from '../components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
 import { companies } from '../data/mockData';
 import { useToast } from '../hooks/use-toast';
+import SEOHead from '../components/SEOHead';
 
 const API_URL = process.env.REACT_APP_BACKEND_URL;
 
@@ -81,6 +82,12 @@ const Contact = () => {
 
   return (
     <div className="min-h-screen pt-20">
+      <SEOHead 
+        title="Kontakt | immoriya Projektentwicklung GmbH"
+        description="Kontaktieren Sie immoriya in Osnabrück. Wir beraten Sie zu Projektentwicklung, Sanierung, Immobilienverkauf und Vermietung. Telefon: +49 172 560 66 23"
+        canonical="https://immoriya.de/kontakt"
+      />
+
       {/* Hero Section */}
       <section className="py-24 bg-gradient-to-br from-gray-50 to-blue-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -326,22 +333,39 @@ const Contact = () => {
         </div>
       </section>
 
-      {/* Map Section */}
+      {/* Map Section - Google Maps Embed */}
       <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-8">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">Unser Standort</h2>
+            <p className="text-gray-600">Besuchen Sie uns in Osnabrück</p>
+          </div>
           <Card className="overflow-hidden border-gray-200">
-            <div className="aspect-video bg-gray-200 flex items-center justify-center">
-              <div className="text-center p-8">
-                <MapPin className="w-16 h-16 text-gray-400 mx-auto mb-4" />
-                <p className="text-gray-600 text-lg">
-                  Google Maps Integration
-                </p>
-                <p className="text-sm text-gray-500 mt-2">
-                  {holding.address.street}, {holding.address.city}
-                </p>
-              </div>
+            <div className="aspect-video w-full">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2436.5877252784247!2d8.04254!3d52.2799!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47b9e5e1c5c5c5c5%3A0x1234567890abcdef!2sDammstra%C3%9Fe%202%2C%2049084%20Osnabr%C3%BCck!5e0!3m2!1sde!2sde!4v1700000000000!5m2!1sde!2sde"
+                width="100%"
+                height="100%"
+                style={{ border: 0, minHeight: '400px' }}
+                allowFullScreen=""
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title="immoriya Standort - Dammstraße 2, Osnabrück"
+                className="w-full h-full"
+              />
             </div>
           </Card>
+          <div className="mt-6 text-center">
+            <a 
+              href="https://www.google.com/maps/dir//Dammstra%C3%9Fe+2,+49084+Osnabr%C3%BCck"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium transition-colors"
+            >
+              <MapPin className="w-5 h-5 mr-2" />
+              Route planen
+            </a>
+          </div>
         </div>
       </section>
     </div>

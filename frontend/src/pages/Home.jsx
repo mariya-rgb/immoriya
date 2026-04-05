@@ -4,6 +4,7 @@ import { ArrowRight, Wrench, TrendingUp, Building } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import ImageCarousel from '../components/ImageCarousel';
+import SEOHead from '../components/SEOHead';
 import { companies, heroSlides, projectPlaceholders } from '../data/mockData';
 
 const Home = () => {
@@ -25,6 +26,12 @@ const Home = () => {
 
   return (
     <div className="min-h-screen bg-white">
+      <SEOHead 
+        title="immoriya Projektentwicklung GmbH | Immobilienwerte in Osnabrück"
+        description="immoriya ist Ihre strategische Immobilien-Holding in Osnabrück. Projektentwicklung, energetische Sanierung durch Energiya, Immobilienhandel über MYNAH und Immobilienverwaltung durch MK."
+        canonical="https://immoriya.de/"
+      />
+
       {/* Hero Carousel */}
       <ImageCarousel slides={heroSlides} autoplay={true} interval={6000} />
 

@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { companies } from '../data/mockData';
+import SEOHead from '../components/SEOHead';
 
 const ImpressumDatenschutz = () => {
   const { companyId } = useParams();
@@ -15,6 +16,12 @@ const ImpressumDatenschutz = () => {
 
   return (
     <div className="min-h-screen pt-20 bg-gray-50">
+      <SEOHead 
+        title="Impressum & Datenschutz | immoriya Projektentwicklung GmbH"
+        description="Impressum und Datenschutzerklärung der immoriya Unternehmensgruppe: immoriya Projektentwicklung GmbH, Energiya GmbH, MYNAH GmbH und MK Immobilienverwaltung GmbH."
+        canonical="https://immoriya.de/impressum"
+      />
+
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <h1 className="text-4xl font-bold text-gray-900 mb-12">
           Impressum & Datenschutz

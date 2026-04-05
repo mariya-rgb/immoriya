@@ -3,6 +3,7 @@ import { useParams, Navigate, Link } from 'react-router-dom';
 import { ArrowLeft, Mail, Phone, MapPin, CheckCircle2, ExternalLink } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { companies } from '../data/mockData';
+import SEOHead from '../components/SEOHead';
 
 const CompanyPage = () => {
   const { companyId } = useParams();
@@ -17,8 +18,22 @@ const CompanyPage = () => {
     return <Navigate to="/" />;
   }
 
+  // SEO descriptions per company
+  const seoDescriptions = {
+    immoriya: "immoriya Projektentwicklung GmbH - Die strategische Immobilien-Holding in Osnabrück. Leitung der Unternehmensgruppe mit Energiya, MK und MYNAH.",
+    energiya: "Energiya GmbH - Spezialist für energetische Sanierung und Modernisierung in Osnabrück. Wärmepumpen, Dämmung, Photovoltaik und KfW-Förderberatung.",
+    mynah: "MYNAH GmbH - Immobilienhandel, Fix & Flip Projekte und Zwangsversteigerungen in Osnabrück. Expertise in Objektbewertung und Projektentwicklung.",
+    mk: "MK Immobilienverwaltung GmbH - Verwaltung eigener Wohn- und Gewerbeimmobilien in Osnabrück. Kurzzeitvermietung und Monteurunterkünfte für Firmenkunden."
+  };
+
   return (
     <div className="min-h-screen pt-20">
+      <SEOHead 
+        title={`${company.name} | immoriya Unternehmensgruppe`}
+        description={seoDescriptions[companyId] || company.description}
+        canonical={`https://immoriya.de/${companyId}`}
+      />
+
       {/* Hero Section mit Firmenfarbe */}
       <section 
         className="min-h-[80vh] flex items-center justify-center relative overflow-hidden"
