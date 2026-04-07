@@ -20,7 +20,7 @@ const Header = () => {
   const companies = [
     { name: 'Energiya GmbH', path: '/energiya' },
     { name: 'MYNAH GmbH', path: '/mynah' },
-    { name: 'MK Verwaltung vvGmbH', path: '/mk' }
+    { name: 'MK Immobilienverwaltung GmbH', path: '/mk' }
   ];
 
   return (
