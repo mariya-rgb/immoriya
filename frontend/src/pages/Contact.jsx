@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MessageSquare, Mail, Phone, MapPin, Send, Loader2 } from 'lucide-react';
+import { MessageSquare, Mail, Phone, MapPin, Send, Loader2, CheckCircle } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Card, CardContent } from '../components/ui/card';
 import { Input } from '../components/ui/input';
@@ -9,12 +9,11 @@ import { companies } from '../data/mockData';
 import { useToast } from '../hooks/use-toast';
 import SEOHead from '../components/SEOHead';
 
-const API_URL = process.env.REACT_APP_BACKEND_URL;
-
 const Contact = () => {
   const { toast } = useToast();
   const holding = companies.holding;
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
 
   // Scroll to top on mount
   React.useEffect(() => {
@@ -33,39 +32,40 @@ const Contact = () => {
     setIsSubmitting(true);
     
     try {
-      const response = await fetch(`${API_URL}/api/contact`, {
+      // Netlify Forms submission
+      const form = e.target;
+      const formDataEncoded = new URLSearchParams(new FormData(form)).toString();
+      
+      const response = await fetch('/', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: formDataEncoded,
       });
       
-      if (!response.ok) {
+      if (response.ok) {
+        setIsSubmitted(true);
+        toast({
+          title: "Anfrage erfolgreich versendet!",
+          description: "Wir melden uns in Kürze bei Ihnen.",
+        });
+
+        // Reset form
+        setFormData({
+          name: '',
+          email: '',
+          phone: '',
+          subject: '',
+          message: ''
+        });
+      } else {
         throw new Error('Fehler beim Senden');
       }
-      
-      const result = await response.json();
-      
-      toast({
-        title: "Anfrage erfolgreich versendet!",
-        description: result.message || "Wir melden uns in Kürze bei Ihnen.",
-      });
-
-      // Reset form
-      setFormData({
-        name: '',
-        email: '',
-        phone: '',
-        subject: '',
-        message: ''
-      });
       
     } catch (error) {
       console.error('Contact form error:', error);
       toast({
         title: "Fehler",
-        description: "Ihre Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder kontaktieren Sie uns direkt.",
+        description: "Ihre Anfrage konnte nicht gesendet werden. Bitte kontaktieren Sie uns direkt per Telefon oder E-Mail.",
         variant: "destructive"
       });
     } finally {
@@ -113,7 +113,33 @@ const Contact = () => {
                   <h2 className="text-3xl font-bold text-gray-900 mb-6">
                     Ihre Anfrage
                   </h2>
-                  <form onSubmit={handleSubmit} className="space-y-6">
+                  
+                  {isSubmitted ? (
+                    <div className="text-center py-12">
+                      <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4" />
+                      <h3 className="text-2xl font-bold text-gray-900 mb-2">Vielen Dank!</h3>
+                      <p className="text-gray-600">Ihre Anfrage wurde erfolgreich versendet. Wir melden uns in Kürze bei Ihnen.</p>
+                      <Button 
+                        onClick={() => setIsSubmitted(false)} 
+                        variant="outline" 
+                        className="mt-6"
+                      >
+                        Neue Anfrage senden
+                      </Button>
+                    </div>
+                  ) : (
+                  <form 
+                    name="kontakt" 
+                    method="POST" 
+                    data-netlify="true"
+                    netlify-honeypot="bot-field"
+                    onSubmit={handleSubmit} 
+                    className="space-y-6"
+                  >
+                    <input type="hidden" name="form-name" value="kontakt" />
+                    <p className="hidden">
+                      <label>Don't fill this out: <input name="bot-field" /></label>
+                    </p>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div>
                         <label htmlFor="name" className="block text-sm font-semibold text-gray-900 mb-2">
@@ -226,6 +252,7 @@ const Contact = () => {
                       * Pflichtfelder
                     </p>
                   </form>
+                  )}
                 </CardContent>
               </Card>
             </div>
